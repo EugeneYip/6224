@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An interactive scrollytelling course on level, trend, seasonality, Excel, SAS, and forecast evaluation.">
+<meta name="description" content="An interactive forecasting guide to level, trend, seasonality, Excel, SAS, and forecast evaluation.">
 <title>Forecasting Is Not One Formula: Level, Trend, Seasonality</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,8 +65,8 @@ h2{font-size:clamp(2rem,3.2vw,3.25rem);max-width:22ch}h3{font-size:1.45rem}
 .table-wrap{overflow:auto;min-width:0;max-width:100%;border:1px solid var(--rule);border-radius:10px;background:var(--surface);max-height:620px;overscroll-behavior-inline:contain}.sheet-table{border-collapse:separate;border-spacing:0;width:max(100%,max-content);font-size:.83rem;font-variant-numeric:tabular-nums}.sheet-table th,.sheet-table td{border-right:1px solid #ddd9ce;border-bottom:1px solid #ddd9ce;padding:.42rem .5rem;white-space:nowrap}.sheet-table th{position:sticky;top:0;background:#e9edf0;z-index:2;text-align:left}.sheet-table tr.holdout td{background:var(--holdout)}.sheet-table td.formula-cell{font-family:"JetBrains Mono",monospace;color:#365b75}.sheet-table td.revealed{animation:cellReveal .35s ease both}.sheet-table tr.current td{outline:2px solid rgba(0,112,192,.5);outline-offset:-2px}.sheet-table input{min-height:30px;width:92px;padding:.25rem .35rem;font-size:.82rem}.row-index{background:#f1f1ec;color:#66737d;text-align:right}
 @keyframes cellReveal{from{background:#fff0a8;opacity:.25}to{opacity:1}}
 .code-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.4rem;margin-bottom:.7rem}.code-tabs button{min-width:0}.code-block{background:var(--code);color:#e8edf1;border-radius:10px;padding:1rem;overflow:auto;min-height:190px;font:13px/1.55 "JetBrains Mono",monospace;white-space:pre}.code-block .comment{color:#9fb1bc}
-.equiv-grid{display:grid;grid-template-columns:1.1fr 1.2fr 1.35fr .7fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden}.equiv-grid>div{background:var(--surface);padding:.8rem;min-width:0}.equiv-grid .head{background:#e9edf0;font-weight:800;text-transform:uppercase;font-size:.75rem;letter-spacing:.05em}.mono{font-family:"JetBrains Mono",monospace;overflow-wrap:anywhere}
-.workflow-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin:.9rem 0}.workflow-tabs button{min-width:0;text-align:center}.workflow-panel{border-top:1px solid var(--rule);padding-top:1rem;min-width:0}.workflow-panel h4{color:var(--heading);font-size:1.08rem;margin:.2rem 0 .45rem}.workflow-panel ul,.workflow-panel ol{padding-left:1.25rem}.workflow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.workflow-block{border:1px solid #d5d1c6;border-radius:10px;padding:.9rem;background:var(--surface);min-width:0}.workflow-block p:first-child,.workflow-block h4:first-child{margin-top:0}.workflow-block pre{margin:.55rem 0 0}.workflow-sequence{display:flex;gap:.45rem;align-items:stretch;flex-wrap:wrap;margin:.65rem 0 1rem}.workflow-sequence span{flex:1 1 145px;border-top:3px solid var(--blue);background:var(--paper-2);padding:.55rem .65rem;border-radius:4px 4px 8px 8px;font-size:.84rem;font-weight:700}.source-note{font:12px/1.55 "JetBrains Mono",monospace;color:var(--muted);margin:.4rem 0}.boundary-table td:first-child{font-weight:700;color:var(--heading)}.compact-list{margin:.45rem 0}.compact-list li{margin:.25rem 0}
+.equiv-grid{display:grid;grid-template-columns:1.1fr 1.2fr 1.35fr .7fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden}.excel-equiv-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(120px,.42fr)}.equiv-grid>div{background:var(--surface);padding:.8rem;min-width:0}.equiv-grid .head{background:#e9edf0;font-weight:800;text-transform:uppercase;font-size:.75rem;letter-spacing:.05em}.equiv-math-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.15rem 0}.equiv-math-scroll .katex-display{margin:.15rem 0;text-align:left}.equiv-math-scroll .katex-display>.katex{display:inline-block;text-align:left;white-space:nowrap}.equiv-value{font-size:1.15rem;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}.mono{font-family:"JetBrains Mono",monospace;overflow-wrap:anywhere}
+.workflow-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin:.9rem 0}.excel-workflow-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.sas-workflow-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.workflow-tabs button{min-width:0;text-align:center}.workflow-panel{border-top:1px solid var(--rule);padding-top:1rem;min-width:0}.workflow-panel h4{color:var(--heading);font-size:1.08rem;margin:.2rem 0 .45rem}.workflow-panel ul,.workflow-panel ol{padding-left:1.25rem}.workflow-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.workflow-block{border:1px solid #d5d1c6;border-radius:10px;padding:.9rem;background:var(--surface);min-width:0}.workflow-block p:first-child,.workflow-block h4:first-child{margin-top:0}.workflow-block pre{margin:.55rem 0 0}.workflow-sequence{display:flex;gap:.45rem;align-items:stretch;flex-wrap:wrap;margin:.65rem 0 1rem}.workflow-sequence span{flex:1 1 145px;border-top:3px solid var(--blue);background:var(--paper-2);padding:.55rem .65rem;border-radius:4px 4px 8px 8px;font-size:.84rem;font-weight:700}.source-note{font:12px/1.55 "JetBrains Mono",monospace;color:var(--muted);margin:.4rem 0}.boundary-table td:first-child{font-weight:700;color:var(--heading)}.compact-list{margin:.45rem 0}.compact-list li{margin:.25rem 0}
 .workflow-block .code-block{min-height:0;white-space:pre-wrap}
 .score-table{border-collapse:collapse;width:100%;background:var(--surface)}.score-table th,.score-table td{border:1px solid var(--rule);padding:.55rem;text-align:center;font-size:.86rem}.score-table th:first-child,.score-table td:first-child{text-align:left;position:sticky;left:0;background:var(--surface)}.rank-1{background:#dfeee5!important;font-weight:800}.rank-2{background:#edf3e9!important}.rank-3{background:#f6f1dd!important}
 .error-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}.error-card{background:var(--surface);border:1px solid var(--rule);border-top:4px solid var(--red);border-radius:10px;padding:1rem}.error-card h3{font-size:1.1rem}.error-card p{font-size:.9rem}
@@ -115,21 +115,21 @@ footer{border-top:1px solid var(--rule);padding:2rem 0;color:#4b5964;font-size:.
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to course content</a>
+<a class="skip-link" href="#main">Skip to forecasting guide</a>
 <div id="dependencyBanner" role="alert">D3 could not be loaded. The document remains readable, but interactive charts require an internet connection for the embedded library reference.</div>
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">Forecasting Notebook</div>
-    <select id="sectionNav" class="nav-select" aria-label="Jump to course section"></select>
+    <select id="sectionNav" class="nav-select" aria-label="Jump to guide section"></select>
     <div class="progress-track" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
   </div>
 </header>
 <main id="main">
 <section class="hero" id="opening" data-title="Opening">
   <div>
-    <div class="eyebrow">Interactive scrollytelling course</div>
+    <div class="eyebrow">Interactive forecasting guide</div>
     <h1><span class="title-line">Forecasting Is</span><span class="title-line">Not One Formula</span></h1>
-    <p class="lede"><strong>Level, trend, and seasonality are different demand structures.</strong> This course keeps them separate, compares them only when useful, and builds the complete workflow from forecast definition to holdout evaluation, Excel implementation, and SAS Studio code.</p>
+    <p class="lede"><strong>Level, trend, and seasonality are different demand structures.</strong> This guide keeps them separate, compares them only when useful, and builds the complete workflow from forecast definition to holdout evaluation, Excel implementation, and SAS Studio code.</p>
     <div class="hero-notes">
       <span class="badge schematic">Teaching schematic</span><span class="badge calc">Calculated from included data</span><span class="badge user">Editable and user-generated</span><span class="badge output">Representative software output</span>
     </div>
@@ -152,7 +152,7 @@ footer{border-top:1px solid var(--rule);padding:2rem 0;color:#4b5964;font-size:.
     <article class="card"><span class="badge schematic">Teaching schematic</span><h3>Forecast statement</h3><p><strong>Point:</strong> one number.<br><strong>Range:</strong> an interval.<br><strong>Density:</strong> a probability distribution. More information can support richer decisions, but is harder to communicate.</p></article>
   </div>
   <div class="card" style="margin-top:1rem">
-    <h3>Define this course’s forecast</h3>
+    <h3>Define the forecast</h3>
     <div class="grid-4">
       <label class="control">Business object<select id="objectInput"><option>Monthly unit demand</option><option>Monthly revenue</option><option>Monthly orders</option></select></label>
       <label class="control">Information set<select id="infoInput"><option>Univariate history only</option><option>History plus explanatory variables</option></select></label>
@@ -255,9 +255,9 @@ footer{border-top:1px solid var(--rule);padding:2rem 0;color:#4b5964;font-size:.
     </div>
   </div>
   <div class="card" style="margin-top:1rem">
-    <span class="badge schematic">Professor’s formula sheet</span>
+    <span class="badge schematic">Reference equations</span>
     <h3>Complete smoothing equations</h3>
-    <p class="chart-summary">The laboratory uses the multiplicative seasonal form. The additive form is included here because the supplied formula sheet presents both specifications. These equations retain the professor’s equivalent correction forms.</p>
+    <p class="chart-summary">The laboratory uses the multiplicative seasonal form. The additive specification is included for comparison. Each equation also shows its equivalent error-correction form.</p>
     <div class="formula-stack">
       <details open>
         <summary>Double exponential smoothing</summary>
@@ -276,47 +276,74 @@ footer{border-top:1px solid var(--rule);padding:2rem 0;color:#4b5964;font-size:.
   </div>
 </section>
 
-<section class="section" id="software" data-title="5. Excel and SAS equivalence">
-  <div class="section-header"><div class="eyebrow">5 · Translate the same operation across tools</div><h2>Excel–SAS Equivalence</h2><p>The mathematics is the method. Excel and SAS are implementations. This panel shows the selected operation, a copy-ready Excel expression, copy-ready SAS Studio code, and the value calculated in the browser.</p></div>
+<section class="section" id="excel" data-title="5. Forecasting in Excel">
+  <div class="section-header"><div class="eyebrow">5 · Build the forecast in a worksheet</div><h2>Forecasting in Excel</h2><p>Excel makes every forecasting step visible: generate a time series, build one-step forecasts, calculate errors, compare parameters, and preserve the logic in copy-down formulas.</p></div>
   <div class="card">
-    <div id="equivalencePanel" class="equiv-grid"></div>
+    <span class="badge calc">Calculated from included data</span>
+    <h3>Selected method in Excel</h3>
+    <p class="chart-summary">The compact equation shows the selected forecast operation. The worksheet expression updates with the method controls in the laboratory.</p>
+    <div id="equivalencePanel" class="equiv-grid excel-equiv-grid"></div>
   </div>
   <div class="card" style="margin-top:1rem">
-    <span class="badge schematic">Professor-aligned workflow</span>
-    <h3>From the assignments and Class 9 to a reproducible workflow</h3>
-    <p>The course records contain implementation details that a generic software summary would miss. Use these guides to reproduce the professor’s teaching sequence, then use the holdout framework on this page when the purpose is honest model selection.</p>
-    <div class="workflow-tabs" id="workflowTabs" role="tablist" aria-label="Professor-aligned implementation guide">
-      <button type="button" role="tab" aria-selected="true" class="active" data-workflow="a1">Assignment 1 · Excel</button>
-      <button type="button" role="tab" aria-selected="false" data-workflow="a2">Assignment 2 · Excel</button>
-      <button type="button" role="tab" aria-selected="false" data-workflow="sas">Class 9 · SAS</button>
-      <button type="button" role="tab" aria-selected="false" data-workflow="boundary">Evidence boundaries</button>
+    <span class="badge schematic">Forecasting workflow</span>
+    <h3>Excel methods from data generation to seasonal regression</h3>
+    <p>Follow the sequence when learning the methods, or open one step as a focused implementation reference.</p>
+    <div class="workflow-tabs excel-workflow-tabs" id="excelWorkflowTabs" role="tablist" aria-label="Excel forecasting methods">
+      <button type="button" role="tab" aria-selected="true" class="active" data-excel-workflow="generate">Generating time series</button>
+      <button type="button" role="tab" aria-selected="false" data-excel-workflow="sma">Simple moving average</button>
+      <button type="button" role="tab" aria-selected="false" data-excel-workflow="wma">Weighted moving average</button>
+      <button type="button" role="tab" aria-selected="false" data-excel-workflow="ses">Simple exponential smoothing</button>
+      <button type="button" role="tab" aria-selected="false" data-excel-workflow="holt">Double exponential smoothing</button>
+      <button type="button" role="tab" aria-selected="false" data-excel-workflow="regression">Regression analysis</button>
+      <button type="button" role="tab" aria-selected="false" data-excel-workflow="hw">Triple exponential smoothing</button>
+      <button type="button" role="tab" aria-selected="false" data-excel-workflow="dummy">Regression with dummy variables</button>
     </div>
-    <div id="workflowPanel" class="workflow-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
-  </div>
-  <div class="grid-2" style="margin-top:1rem">
-    <div class="card">
-      <span class="badge output">Representative software output</span><h3>Excel implementation notes</h3>
-      <div id="excelNotes"></div>
-    </div>
-    <div class="card">
-      <span class="badge output">Representative software output</span><h3>SAS Studio examples</h3>
-      <div class="code-tabs" id="sasTabs" role="tablist" aria-label="SAS example type"><button data-code="data" role="tab" aria-selected="true" class="active">Course data</button><button data-code="class9" role="tab" aria-selected="false">Class 9 lab</button><button data-code="timeseries" role="tab" aria-selected="false">PROC TIMESERIES</button><button data-code="method" role="tab" aria-selected="false">Selected method</button><button data-code="reg" role="tab" aria-selected="false">PROC REG</button></div>
-      <p id="sasCodeContext" class="source-note"></p>
-      <pre id="sasCode" class="code-block" aria-label="SAS code example"></pre>
-      <p class="warning"><strong>Instructional example only.</strong> The browser does not execute SAS. The values in the SAS-style output below are calculated by this page from the included or edited dataset.</p>
-    </div>
+    <div id="excelWorkflowPanel" class="workflow-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
   </div>
   <div class="card" style="margin-top:1rem">
-    <span class="badge output">Representative software output</span><h3>SAS-style performance summary</h3>
+    <span class="badge output">Worksheet reference</span><h3>Excel implementation notes</h3>
+    <div id="excelNotes"></div>
+  </div>
+</section>
+
+<section class="section" id="sas" data-title="6. Forecasting in SAS">
+  <div class="section-header"><div class="eyebrow">6 · Scale the same forecasting discipline</div><h2>Forecasting in SAS</h2><p>SAS separates data preparation from statistical procedures. A reliable workflow defines the time interval, fits competing models, creates a genuine forecast region, and compares every method on the same holdout observations.</p></div>
+  <div class="card">
+    <span class="badge schematic">Forecasting workflow</span>
+    <h3>From an imported series to model selection</h3>
+    <div class="workflow-tabs sas-workflow-tabs" id="sasWorkflowTabs" role="tablist" aria-label="SAS forecasting workflow">
+      <button type="button" role="tab" aria-selected="true" class="active" data-sas-workflow="prepare">Prepare the data</button>
+      <button type="button" role="tab" aria-selected="false" data-sas-workflow="baseline">Build baselines</button>
+      <button type="button" role="tab" aria-selected="false" data-sas-workflow="esm">Exponential smoothing</button>
+      <button type="button" role="tab" aria-selected="false" data-sas-workflow="regression">Regression models</button>
+      <button type="button" role="tab" aria-selected="false" data-sas-workflow="validation">Holdout validation</button>
+    </div>
+    <div id="sasWorkflowPanel" class="workflow-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
+  </div>
+  <div class="card" style="margin-top:1rem">
+    <span class="badge output">SAS Studio reference</span><h3>Code examples</h3>
+    <div class="code-tabs" id="sasTabs" role="tablist" aria-label="SAS code example">
+      <button data-code="data" role="tab" aria-selected="true" class="active">Data preparation</button>
+      <button data-code="class9" role="tab" aria-selected="false">Moving-average workflow</button>
+      <button data-code="timeseries" role="tab" aria-selected="false">Time-series setup</button>
+      <button data-code="method" role="tab" aria-selected="false">Selected forecast method</button>
+      <button data-code="reg" role="tab" aria-selected="false">Regression workflow</button>
+    </div>
+    <p id="sasCodeContext" class="source-note"></p>
+    <pre id="sasCode" class="code-block" aria-label="SAS code example"></pre>
+    <p class="warning"><strong>Instructional example only.</strong> The browser does not execute SAS. The performance summary below is calculated from the included or edited data.</p>
+  </div>
+  <div class="card" style="margin-top:1rem">
+    <span class="badge calc">Calculated from included data</span><h3>Performance summary in a SAS-style table</h3>
     <div id="sasOutput" class="table-wrap"></div>
   </div>
 </section>
 
-<section class="section" id="evaluation" data-title="6. Evaluation and holdout">
-  <div class="section-header"><div class="eyebrow">6 · Evaluate honestly</div><h2>Train, Holdout, Bias, Accuracy, and Error Structure</h2><p>A low fitted error is not proof of future accuracy. All model rankings below use a fixed-origin forecast created from training observations only and compared with the separated holdout.</p></div>
+<section class="section" id="evaluation" data-title="7. Evaluation and holdout">
+  <div class="section-header"><div class="eyebrow">7 · Evaluate honestly</div><h2>Train, Holdout, Bias, Accuracy, and Error Structure</h2><p>A low fitted error is not proof of future accuracy. All model rankings below use a fixed-origin forecast created from training observations only and compared with the separated holdout.</p></div>
   <div class="card" style="margin-bottom:1rem">
-    <span class="badge schematic">Professor’s formula sheet and course extensions</span><h3>Error and performance formulas</h3>
-    <p class="chart-summary">The expanded MFE, MAD, MSE, and MAPE forms follow the supplied formula sheet. CFE, RMSE, tracking signal, and FVA are clearly marked course extensions. Here, <em>n</em> is the number of evaluated periods; error is actual minus forecast. MAPE is calculated as a ratio and displayed as a percentage.</p>
+    <span class="badge schematic">Core metrics and additional diagnostics</span><h3>Error and performance formulas</h3>
+    <p class="chart-summary">MFE, MAD, MSE, and MAPE are the core forecast-quality measures. CFE, RMSE, tracking signal, and FVA extend the diagnosis. Here, <em>n</em> is the number of evaluated periods; error is actual minus forecast. MAPE is calculated as a ratio and displayed as a percentage.</p>
     <div class="grid-3" id="metricFormulaGrid">
       <article><h4>Forecast error</h4><div class="formula static-formula" data-latex="e_t=d_t-F_t"></div><p class="chart-summary">Positive: underforecast. Negative: overforecast.</p></article>
       <article><h4>Cumulative forecast error <small>(extension)</small></h4><div class="formula static-formula" data-latex="\mathrm{CFE}_n=\sum_{t=1}^{n}e_t"></div><p class="chart-summary">Running signed error; persistent drift signals bias.</p></article>
@@ -336,24 +363,24 @@ footer{border-top:1px solid var(--rule);padding:2rem 0;color:#4b5964;font-size:.
   <div class="card" style="margin-top:1rem"><span class="badge calc">Calculated from included data</span><h3>Method-comparison scorecard</h3><p>No universal winner is declared. Each column ranks a different objective. Rank 1 is best within that criterion and current dataset. Accuracy uses holdout RMSE; bias uses absolute holdout MFE; responsiveness compares forecast changes with actual holdout changes; stability uses the standard deviation of forecast changes; interpretability is an explicit teaching rubric rather than a statistical estimate.</p><div class="table-wrap"><table id="scoreTable" class="score-table"></table></div></div>
 </section>
 
-<section class="section" id="sensitivity" data-title="7. Responsiveness and stability">
-  <div class="section-header"><div class="eyebrow">7 · Parameter sensitivity</div><h2>Responsiveness Versus Stability</h2><p>A high alpha puts more weight on the newest observation. A longer moving-average window spreads weight over more periods. Both choices alter how quickly forecasts move and how much noise they transmit.</p></div>
+<section class="section" id="sensitivity" data-title="8. Responsiveness and stability">
+  <div class="section-header"><div class="eyebrow">8 · Parameter sensitivity</div><h2>Responsiveness Versus Stability</h2><p>A high alpha puts more weight on the newest observation. A longer moving-average window spreads weight over more periods. Both choices alter how quickly forecasts move and how much noise they transmit.</p></div>
   <div class="grid-2">
     <div class="card"><h3>Alpha experiment</h3><label class="control">Comparison alpha <input id="alphaCompare" type="range" min="0.05" max="0.95" step="0.05" value="0.85"><output id="alphaCompareOut">0.85</output></label><svg id="alphaChart" role="img" aria-label="Comparison of low and high alpha forecasts"></svg><p id="alphaExplain" class="note"></p></div>
     <div class="card"><h3>Moving-average window experiment</h3><label class="control">Long window <input id="windowCompare" type="range" min="2" max="12" step="1" value="8"><output id="windowCompareOut">8</output></label><svg id="windowChart" role="img" aria-label="Comparison of short and long moving-average windows"></svg><p id="windowExplain" class="note"></p></div>
   </div>
 </section>
 
-<section class="section" id="fva" data-title="8. Forecast value added">
-  <div class="section-header"><div class="eyebrow">8 · Compare each process step with doing less</div><h2>Forecast Value Added Ladder</h2><p>Forecast Value Added asks whether a step improves performance relative to a prior baseline. Here, positive FVA means a reduction in holdout MAD relative to the previous step.</p></div>
+<section class="section" id="fva" data-title="9. Forecast value added">
+  <div class="section-header"><div class="eyebrow">9 · Compare each process step with doing less</div><h2>Forecast Value Added Ladder</h2><p>Forecast Value Added asks whether a step improves performance relative to a prior baseline. Here, positive FVA means a reduction in holdout MAD relative to the previous step.</p></div>
   <div class="grid-2">
     <div class="card chart-card"><span class="badge calc">Calculated from included data</span><h3>Naïve → statistical → judgmental adjustment</h3><svg id="fvaChart" role="img" aria-label="Forecast value added ladder"></svg></div>
     <div class="card"><label class="control">Judgmental adjustment to selected statistical forecast<input id="judgmentSlider" type="range" min="-20" max="20" step="1" value="5"><output id="judgmentOut">+5%</output></label><p id="fvaText" class="note"></p><p class="warning">A judgmental override is not automatically value-adding. It must be evaluated against the unadjusted statistical forecast and the naïve baseline.</p></div>
   </div>
 </section>
 
-<section class="section" id="selection" data-title="9. Model selection decision tree">
-  <div class="section-header"><div class="eyebrow">9 · Select by structure and decision need</div><h2>Model-Selection Decision Tree</h2><p>This is a teaching guide, not an automated guarantee. Data quality, structural breaks, intermittent demand, causal information, and business loss still require judgment.</p></div>
+<section class="section" id="selection" data-title="10. Model selection decision tree">
+  <div class="section-header"><div class="eyebrow">10 · Select by structure and decision need</div><h2>Model-Selection Decision Tree</h2><p>This is a teaching guide, not an automated guarantee. Data quality, structural breaks, intermittent demand, causal information, and business loss still require judgment.</p></div>
   <div class="decision-panel">
     <div class="card">
       <div class="grid-2">
@@ -367,8 +394,8 @@ footer{border-top:1px solid var(--rule);padding:2rem 0;color:#4b5964;font-size:.
   </div>
 </section>
 
-<section class="section" id="errors" data-title="10. Common errors">
-  <div class="section-header"><div class="eyebrow">10 · Failure modes</div><h2>Eight Common Forecasting Errors</h2><p>Each error can invalidate a technically correct formula.</p></div>
+<section class="section" id="errors" data-title="11. Common errors">
+  <div class="section-header"><div class="eyebrow">11 · Failure modes</div><h2>Eight Common Forecasting Errors</h2><p>Each error can invalidate a technically correct formula.</p></div>
   <div class="error-cards">
     <article class="error-card"><h3>1. Data leakage</h3><p>Using holdout values, future promotions, or future seasonal ratios while fitting the model.</p></article>
     <article class="error-card"><h3>2. Incorrect time order</h3><p>Sorting by demand instead of date, or reversing the series before applying lags.</p></article>
@@ -381,16 +408,16 @@ footer{border-top:1px solid var(--rule);padding:2rem 0;color:#4b5964;font-size:.
   </div>
 </section>
 
-<section class="section" id="exercises" data-title="11. Graded exercises">
-  <div class="section-header"><div class="eyebrow">11 · Practice</div><h2>Short Graded Exercises</h2><p>Use the hints only after attempting the question. Worked solutions are concise and tied to the course conventions.</p></div>
+<section class="section" id="exercises" data-title="12. Graded exercises">
+  <div class="section-header"><div class="eyebrow">12 · Practice</div><h2>Short Graded Exercises</h2><p>Use the hints only after attempting the question. Worked solutions are concise and tied to the forecasting conventions used throughout this guide.</p></div>
   <div id="exerciseList"></div>
 </section>
 
 <footer id="sources" data-title="Sources and conventions">
   <h2>Sources and Conventions</h2>
-  <p>This course is a new instructional implementation grounded in the supplied SCHM 6224 materials. Numerical values displayed in charts and tables are calculated in the browser from the included or edited dataset. SAS output is clearly labeled representative and is not executed in the browser.</p>
+  <p>This guide synthesizes forecasting equations, spreadsheet workflows, statistical procedures, and forecasting literature. Numerical values displayed in charts and tables are calculated in the browser from the included or edited dataset. SAS output is clearly labeled representative and is not executed in the browser.</p>
   <ul class="source-list">
-    <li>Assignment 1 instructions and professor video transcripts</li><li>Assignment 2 instructions and professor video transcripts</li><li>Class 9 lecture transcript and supplied SAS Studio screenshots</li><li>SCHM 6224 Formula Sheet</li><li>SCHM 6224 Introduction to Forecasting</li><li>SCHM 6224 Moving Averages and Forecast Quality</li><li>SCHM 6224 Double Exponential Smoothing</li><li>SCHM 6224 Triple Exponential Smoothing and Time Series Decomposition</li><li>SCHM 6224 Regression Analysis</li><li>SCHM 6224 Using SAS for Forecasting</li><li>Stevenson, <em>Operations Management</em>, Forecasting chapter</li><li>Chase, <em>Demand-Driven Forecasting</em>, Chapters 3–6</li><li>Gilliland, <em>The Business Forecasting Deal</em>, Forecast Value Added</li>
+    <li>Forecasting formula sheet and method notes</li><li>Moving averages and forecast quality</li><li>Exponential smoothing and time-series decomposition</li><li>Regression analysis and seasonal dummy variables</li><li>Excel forecasting workflows</li><li>SAS forecasting workflows and procedure references</li><li>Stevenson, <em>Operations Management</em>, Forecasting chapter</li><li>Chase, <em>Demand-Driven Forecasting</em>, Chapters 3–6</li><li>Gilliland, <em>The Business Forecasting Deal</em>, Forecast Value Added</li>
   </ul>
   <p><strong>Error convention:</strong> <span class="mono">error = actual − forecast</span>. Positive MFE indicates underforecasting; negative MFE indicates overforecasting. <strong>FVA convention in this page:</strong> reduction in holdout MAD relative to the previous process step.</p>
 </footer>
@@ -463,8 +490,8 @@ const formulaMeta={
  ses:{latex:'F_t=F_{t-1}+\\alpha(d_{t-1}-F_{t-1})=\\alpha d_{t-1}+(1-\\alpha)F_{t-1}',symbols:'α = smoothing constant between 0 and 1; the prior forecast is corrected by a fraction of the prior error.'},
  regression:{latex:'\\hat d_t=a+bt',symbols:'a = estimated intercept or level; b = estimated slope or trend per period; t = time index.'},
  seasonal:{latex:'S_m=\\operatorname{avg}\\left(\\frac{d_t}{\\hat L_t}\\right)_{t\\in m},\\quad F_{t+h}=\\hat L_{t+h}S_m',symbols:'Sₘ = normalized multiplicative seasonal index for season m; L̂ = fitted linear trend.'},
- holt:{latex:'\\begin{aligned}L_t&=\\alpha d_t+(1-\\alpha)(L_{t-1}+T_{t-1})\\\\&=(L_{t-1}+T_{t-1})+\\alpha[d_t-(L_{t-1}+T_{t-1})]\\\\T_t&=\\beta(L_t-L_{t-1})+(1-\\beta)T_{t-1}\\\\&=T_{t-1}+\\beta[(L_t-L_{t-1})-T_{t-1}]\\\\F_{t+1}&=L_t+T_t\\end{aligned}',symbols:'L = level; T = trend; α smooths level; β smooths trend. The professor’s sheet gives the one-step forecast; this course extends it to h periods as F(t+h) = L(t) + hT(t).'},
- hw:{latex:'\\begin{aligned}L_t&=\\alpha(d_t/S_{t-s})+(1-\\alpha)(L_{t-1}+T_{t-1})\\\\&=(L_{t-1}+T_{t-1})+\\alpha[(d_t/S_{t-s})-(L_{t-1}+T_{t-1})]\\\\T_t&=\\beta(L_t-L_{t-1})+(1-\\beta)T_{t-1}\\\\&=T_{t-1}+\\beta[(L_t-L_{t-1})-T_{t-1}]\\\\S_t&=\\gamma(d_t/L_t)+(1-\\gamma)S_{t-s}\\\\&=S_{t-s}+\\gamma[(d_t/L_t)-S_{t-s}]\\\\F_{t+1}&=(L_t+T_t)\\times S_{t+1-s}\\end{aligned}',symbols:'S = multiplicative seasonal factor; s = periods per season; γ smooths seasonality. The displayed equation is the professor’s one-step multiplicative form; the course repeats the appropriate seasonal factor for longer horizons.'}
+ holt:{latex:'\\begin{aligned}L_t&=\\alpha d_t+(1-\\alpha)(L_{t-1}+T_{t-1})\\\\&=(L_{t-1}+T_{t-1})+\\alpha[d_t-(L_{t-1}+T_{t-1})]\\\\T_t&=\\beta(L_t-L_{t-1})+(1-\\beta)T_{t-1}\\\\&=T_{t-1}+\\beta[(L_t-L_{t-1})-T_{t-1}]\\\\F_{t+1}&=L_t+T_t\\end{aligned}',symbols:'L = level; T = trend; α smooths level; β smooths trend. The one-step forecast extends to h periods as F(t+h) = L(t) + hT(t).'},
+ hw:{latex:'\\begin{aligned}L_t&=\\alpha(d_t/S_{t-s})+(1-\\alpha)(L_{t-1}+T_{t-1})\\\\&=(L_{t-1}+T_{t-1})+\\alpha[(d_t/S_{t-s})-(L_{t-1}+T_{t-1})]\\\\T_t&=\\beta(L_t-L_{t-1})+(1-\\beta)T_{t-1}\\\\&=T_{t-1}+\\beta[(L_t-L_{t-1})-T_{t-1}]\\\\S_t&=\\gamma(d_t/L_t)+(1-\\gamma)S_{t-s}\\\\&=S_{t-s}+\\gamma[(d_t/L_t)-S_{t-s}]\\\\F_{t+1}&=(L_t+T_t)\\times S_{t+1-s}\\end{aligned}',symbols:'S = multiplicative seasonal factor; s = periods per season; γ smooths seasonality. For longer horizons, repeat the seasonal factor that corresponds to each future period.'}
 };
 function numericExample(){const y=values(state.origin+1),t=y.length-1,r=methodResult(state.method,y,state.horizon),f=r.fitted[t];if(state.method==='naive')return `Period ${t+1}: F = d<sub>${t}</sub> = ${fmt1(y[t-1])}.`;if(state.method==='sma'){const a=y.slice(-state.maWindow-1,-1);return `Period ${t+1}: F = (${a.map(fmt1).join(' + ')}) / ${state.maWindow} = ${fmt1(mean(a))}.`}if(state.method==='wma'){const w=normalizeWeights(state.wmaWeights,state.wmaWindow),a=y.slice(t-state.wmaWindow,t).reverse();return `Period ${t+1}: F = ${a.map((v,i)=>`${w[i].toFixed(2)}×${fmt1(v)}`).join(' + ')} = ${fmt1(f)}.`}if(state.method==='ses'&&t>0){const sr=sesFit(y,state.alpha),prev=t===1?y[0]:sr.fitted[t-1];return `Period ${t+1}: F = ${fmt1(prev)} + ${state.alpha.toFixed(2)}(${fmt1(y[t-1])} − ${fmt1(prev)}) = ${fmt1(sr.fitted[t])}.`}if(state.method==='regression'){return `Using periods 1–${y.length}: â = ${fmt2(r.fit.intercept)}, b̂ = ${fmt2(r.fit.slope)}. At t = ${t+1}, fitted demand = ${fmt2(r.fit.predict(t+1))}.`}if(state.method==='seasonal'){const m=t%state.seasonLength;return `Season ${m+1}: trend ${fmt1(r.fit.predict(t+1))} × seasonal index ${fmt2(r.indices[m])} = ${fmt1(f)}.`}if(state.method==='holt'&&t>0){const prev=holtFit(y.slice(0,-1),state.alpha,state.beta),base=prev.level+prev.trend,newL=state.alpha*y[t]+(1-state.alpha)*base,newT=state.beta*(newL-prev.level)+(1-state.beta)*prev.trend;return `Period ${t+1}: L = ${state.alpha.toFixed(2)}×${fmt1(y[t])} + ${(1-state.alpha).toFixed(2)}×(${fmt1(prev.level)} + ${fmt2(prev.trend)}) = ${fmt1(newL)}; T = ${state.beta.toFixed(2)}×(${fmt1(newL)} − ${fmt1(prev.level)}) + ${(1-state.beta).toFixed(2)}×${fmt2(prev.trend)} = ${fmt2(newT)}; next forecast = ${fmt1(newL+newT)}.`}if(state.method==='hw'&&y.length>=state.seasonLength*2+1){const prev=hwFit(y.slice(0,-1),state.seasonLength,state.alpha,state.beta,state.gamma),si=t%state.seasonLength,oldS=prev.seas[si],base=prev.level+prev.trend,newL=state.alpha*(y[t]/oldS)+(1-state.alpha)*base,newT=state.beta*(newL-prev.level)+(1-state.beta)*prev.trend,newS=state.gamma*(y[t]/newL)+(1-state.gamma)*oldS,nextS=r.seas[y.length%state.seasonLength];return `Period ${t+1}: previous seasonal factor = ${fmt2(oldS)}. Level = ${state.alpha.toFixed(2)}×(${fmt1(y[t])}/${fmt2(oldS)}) + ${(1-state.alpha).toFixed(2)}×(${fmt1(prev.level)} + ${fmt2(prev.trend)}) = ${fmt1(newL)}; trend = ${fmt2(newT)}; updated season = ${fmt2(newS)}; next forecast = (${fmt1(newL)} + ${fmt2(newT)})×${fmt2(nextS)} = ${fmt1((newL+newT)*nextS)}.`}if(state.method==='hw')return `At least ${state.seasonLength*2+1} observations are needed to show an updated Holt-Winters substitution after two complete seasons.`;return 'Advance the forecast origin to reveal a numerical substitution.'}
 function renderMethodFormula(){latexRender($('#methodFormula'),formulaMeta[state.method].latex,true);$('#symbolDefinitions').innerHTML=`<strong>Symbols.</strong> ${formulaMeta[state.method].symbols}`;$('#numericSubstitution').innerHTML=numericExample()}
@@ -475,7 +502,8 @@ function renderMetrics(){const r=fixedHoldout(state.method),m=r.metrics;const va
 function excelFormulaForRow(method,rowIndex){const row=rowIndex+2;const n=state.maWindow,w=normalizeWeights(state.wmaWeights,state.wmaWindow);if(method==='naive')return `=B${row-1}`;if(method==='sma')return `=AVERAGE(B${row-n}:B${row-1})`;if(method==='wma'){const start=row-state.wmaWindow,end=row-1;return `=SUMPRODUCT(B${start}:B${end},$J$${2}:$J$${1+state.wmaWindow})`; }if(method==='ses')return `=C${row-1}+$J$2*(B${row-1}-C${row-1})`;if(method==='regression')return `=FORECAST.LINEAR(A${row},$B$2:$B$${state.trainLength+1},$A$2:$A$${state.trainLength+1})`;if(method==='seasonal')return `=FORECAST.LINEAR(A${row},$B$2:$B$${state.trainLength+1},$A$2:$A$${state.trainLength+1})*INDEX($J$2:$J$${1+state.seasonLength},MOD(A${row}-1,$J$1)+1)`;if(method==='holt')return `=D${row-1}+E${row-1}`;if(method==='hw')return `=(D${row-1}+E${row-1})*INDEX($J$2:$J$${1+state.seasonLength},MOD(A${row}-1,$J$1)+1)`}
 function renderCalcGrid(){const y=values(state.trainLength),r=methodResult(state.method,y,state.horizon),valid=y.map((a,i)=>({i,a,f:r.fitted[i]})).filter(d=>Number.isFinite(d.f));const maxRows=18,rows=valid.slice(Math.max(0,valid.length-maxRows));let html='<table class="sheet-table"><thead><tr><th></th><th>A · Period</th><th>B · Actual</th><th>C · Forecast</th><th>D · Error</th><th>E · |Error|</th><th>F · Error²</th><th>G · APE</th><th>H · Excel formula</th></tr></thead><tbody>';rows.forEach((d,k)=>{const e=d.a-d.f,reveal=k<=state.step%rows.length,current=k===state.step%rows.length;html+=`<tr class="${current?'current':''}"><td class="row-index">${d.i+2}</td><td>${d.i+1}</td><td>${fmt1(d.a)}</td><td class="${reveal?'revealed':''}">${reveal?fmt1(d.f):'…'}</td><td>${reveal?fmt1(e):'…'}</td><td>${reveal?fmt1(Math.abs(e)):'…'}</td><td>${reveal?fmt1(e*e):'…'}</td><td>${reveal&&Math.abs(d.a)>1e-9?fmtPct(Math.abs(e)/Math.abs(d.a)):'…'}</td><td class="formula-cell">${reveal?excelFormulaForRow(state.method,d.i):'…'}</td></tr>`});html+='</tbody></table>';$('#calcGrid').innerHTML=html}
 function equivalence(){const y=values(state.origin+1),t=y.length-1,r=methodResult(state.method,y,state.horizon),value=r.future[0],w=normalizeWeights(state.wmaWeights,state.wmaWindow),currentRow=t+2,nextRow=t+3;const excel={naive:`=B${currentRow}`,sma:`=AVERAGE(B${currentRow-state.maWindow+1}:B${currentRow})`,wma:`=SUMPRODUCT(B${currentRow-state.wmaWindow+1}:B${currentRow},$J$2:$J$${state.wmaWindow+1})`,ses:`=C${currentRow}+$J$2*(B${currentRow}-C${currentRow})`,regression:`=FORECAST.LINEAR(A${nextRow},$B$2:$B$${currentRow},$A$2:$A$${currentRow})`,seasonal:`=FORECAST.LINEAR(A${nextRow},$B$2:$B$${currentRow},$A$2:$A$${currentRow})*INDEX($M$2:$M$${state.seasonLength+1},MOD(A${nextRow}-1,$M$1)+1)`,holt:`=D${currentRow}+E${currentRow}`,hw:`=(D${currentRow}+E${currentRow})*INDEX($M$2:$M$${state.seasonLength+1},MOD(A${nextRow}-1,$M$1)+1)`}[state.method];const sas={naive:'forecast = lag(demand);',sma:`forecast = mean(${Array.from({length:state.maWindow},(_,i)=>`lag${i+1}(demand)`).join(', ')});`,wma:`forecast = ${w.map((x,i)=>`${x.toFixed(3)}*lag${i+1}(demand)`).join(' + ')};`,ses:'proc esm; forecast demand / model=simple;',regression:'proc reg; model demand = t;',seasonal:'proc reg; model demand = t m2-m12;',holt:'proc esm; forecast demand / model=linear;',hw:'proc esm; forecast demand / model=winters;'}[state.method];return {excel,sas,value}}
-function renderEquiv(){const e=equivalence();const cells=[['Mathematical operation',formulaMeta[state.method].latex],['Excel implementation',e.excel],['SAS implementation',e.sas],['Next forecast value',fmt2(e.value)]];$('#equivalencePanel').innerHTML=cells.map((d,i)=>`<div class="head">${d[0]}</div>`).join('')+cells.map((d,i)=>`<div data-label="${d[0]}" class="${i? 'mono':''}" id="eq${i}">${i===0?'':d[1]}</div>`).join('');latexRender($('#eq0'),cells[0][1],false);$('#excelNotes').innerHTML=`<ul><li><strong>Direct reference:</strong> a naïve next-period forecast points to the current actual-demand cell.</li><li><strong>AVERAGE:</strong> a moving window uses relative references so copying down advances the window.</li><li><strong>SUMPRODUCT:</strong> keep weights in an absolute range such as <span class="mono">$J$2:$J$4</span>. Store the weights in the same oldest-to-newest row order as the demand range; reverse the interface’s newest-first list before entering it in the worksheet.</li><li><strong>FORECAST.LINEAR:</strong> predicts the next time index from the observations available at the current forecast origin.</li><li><strong>Explicit Holt columns:</strong> place updated level in column D and trend in column E; the next one-step forecast is <span class="mono">=D_t+E_t</span>.</li><li><strong>Forecast Sheet / FORECAST.ETS:</strong> Excel uses its software-specific AAA ETS algorithm. It is useful for automated forecasting, but it is not a cell-by-cell identity with the manually coded multiplicative Holt-Winters equations on this page. Preserve a holdout outside the fitting range and verify the season length.</li></ul>`}
+const compactEquivalenceFormula={naive:'F_t=d_{t-1}',sma:'F_t=\\frac{1}{n}\\sum_{i=1}^{n}d_{t-i}',wma:'F_t=\\sum_{i=1}^{n}w_i d_{t-i}',ses:'F_t=F_{t-1}+\\alpha(d_{t-1}-F_{t-1})',regression:'\\hat d_t=a+bt',seasonal:'F_{t+h}=\\hat L_{t+h}S_m',holt:'F_{t+1}=L_t+T_t',hw:'F_{t+1}=(L_t+T_t)S_{t+1-s}'};
+function renderEquiv(){const e=equivalence(),cells=[['Mathematical operation',compactEquivalenceFormula[state.method]],['Excel formula',e.excel],['Next forecast value',fmt2(e.value)]];$('#equivalencePanel').innerHTML=cells.map(d=>`<div class="head">${d[0]}</div>`).join('')+`<div data-label="${cells[0][0]}"><div class="equiv-math-scroll" id="eq0"></div></div><div data-label="${cells[1][0]}" class="mono">${cells[1][1]}</div><div data-label="${cells[2][0]}" class="equiv-value">${cells[2][1]}</div>`;latexRender($('#eq0'),cells[0][1],true);$('#excelNotes').innerHTML=`<div class="workflow-grid"><article class="workflow-block"><h4>References and copying</h4><ul class="compact-list"><li><strong>Relative references</strong> move with the forecast row.</li><li><strong>Absolute references</strong> such as <span class="mono">$J$2</span> preserve parameters and fixed ranges.</li><li><strong>Mixed references</strong> such as <span class="mono">H$1</span> fix the row while allowing the column to move.</li><li>Check the first copied formula and one later row before filling the entire worksheet.</li></ul></article><article class="workflow-block"><h4>Software-specific functions</h4><ul class="compact-list"><li><span class="mono">FORECAST.LINEAR</span> applies a fitted linear relationship to a new time index.</li><li><span class="mono">FORECAST.ETS</span> is Excel’s automated ETS implementation. It is not a cell-by-cell identity with a manually coded multiplicative Holt-Winters worksheet.</li><li>Keep the holdout outside all fitting, initialization, and parameter-selection ranges.</li><li>Display MAPE as a percentage, but calculate with the underlying decimal values.</li></ul></article></div>`}
 const workflowGuides={
  a1:()=>`<div class="workflow-sequence"><span>Generate and freeze three series</span><span>Build one-step forecasts</span><span>Calculate four quality measures</span><span>Copy each trial to a summary table</span><span>Choose and explain the parameter</span></div>
  <div class="workflow-grid">
@@ -532,6 +560,71 @@ run;</pre></article>
 };
 function renderWorkflowGuide(kind='a1'){const guide=workflowGuides[kind]||workflowGuides.a1;$$('#workflowTabs button').forEach(button=>{const active=button.dataset.workflow===kind;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1});$('#workflowPanel').innerHTML=guide();$('#workflowPanel').setAttribute('aria-labelledby',`workflow-${kind}`)}
 function initWorkflowGuides(){const buttons=$$('#workflowTabs button');buttons.forEach((button,index)=>{button.id=`workflow-${button.dataset.workflow}`;button.addEventListener('click',()=>renderWorkflowGuide(button.dataset.workflow));button.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();renderWorkflowGuide(buttons[next].dataset.workflow)})});renderWorkflowGuide('a1')}
+const excelWorkflowGuides={
+ generate:()=>`<div class="workflow-sequence"><span>Define time</span><span>Build components</span><span>Freeze random error</span><span>Calculate demand</span><span>Plot the pattern</span></div><div class="workflow-grid">
+  <article class="workflow-block"><h4>Build three controlled patterns</h4><table class="sheet-table"><thead><tr><th>Series</th><th>Demand equation</th></tr></thead><tbody><tr><td>Level</td><td class="mono">=Level+Error</td></tr><tr><td>Trend</td><td class="mono">=Level+Trend*Time+Error</td></tr><tr><td>Trend + seasonality</td><td class="mono">=Level+Trend*Time+Seasonality+Error</td></tr></tbody></table><p class="source-note">A practical teaching setup uses 20 periods, level 30, trend 1, and a repeating four-period seasonal pattern such as 1, 3, 10, 20.</p></article>
+  <article class="workflow-block"><h4>Control Excel’s random recalculation</h4><ol class="compact-list"><li>Generate noise with <span class="mono">=RANDBETWEEN(-4,4)</span>.</li><li>Copy the error column.</li><li>Paste values into a permanent column.</li><li>Delete the volatile formula column.</li><li>Plot demand against time and confirm that the intended pattern is visible.</li></ol><p>Freezing the error terms keeps every later parameter comparison on the same demand history.</p></article></div>`,
+ sma:()=>`<div class="workflow-grid"><article class="workflow-block"><h4>Forecast with an equal-weight window</h4><p>The first forecast appears only after <em>n</em> actual observations are available.</p><pre class="code-block">n = 2: =AVERAGE(B2:B3)
+n = 3: =AVERAGE(B2:B4)
+n = 4: =AVERAGE(B2:B5)
+n = 5: =AVERAGE(B2:B6)</pre><p>Copy down so the relative range advances one row at a time.</p></article><article class="workflow-block"><h4>Compare the window sizes</h4><ul class="compact-list"><li>Calculate error as <span class="mono">=Actual-Forecast</span>.</li><li>Average error for MFE, absolute error for MAD, squared error for MSE, and absolute percentage error for MAPE.</li><li>Smaller <em>n</em> reacts faster. Larger <em>n</em> smooths more but creates more lag.</li><li>Select the window using both accuracy and distance of MFE from zero.</li></ul></article></div>`,
+ wma:()=>`<div class="workflow-grid"><article class="workflow-block"><h4>Give recent demand explicit weight</h4><p>For a two-period forecast, place <em>w</em><sub>1</sub> on the most recent demand and set <em>w</em><sub>2</sub> = 1 − <em>w</em><sub>1</sub>.</p><pre class="code-block">=RecentDemand*H$1 + OlderDemand*H$2
+=SUMPRODUCT(B2:B3,$H$1:$H$2)</pre><p>Lock the weight cells so copying the forecast down changes the demand references but not the weights.</p></article><article class="workflow-block"><h4>Test responsiveness rather than guess</h4><p>Evaluate a structured grid such as <em>w</em><sub>1</sub> = 10%, 20%, …, 90%. After each change, copy MFE, MAD, MSE, and MAPE into a summary table as values. A high recent-period weight is more responsive but may follow noise.</p></article></div>`,
+ ses:()=>`<div class="workflow-grid"><article class="workflow-block"><h4>Correct the prior forecast with its error</h4><pre class="code-block">Error:
+=Actual-Forecast
+
+Next forecast:
+=PreviousForecast+$H$1*PreviousError</pre><p>Use one common starting forecast for every α trial so the comparison changes only the smoothing constant.</p></article><article class="workflow-block"><h4>Interpret alpha</h4><ul class="compact-list"><li>Low α produces a smoother, slower forecast.</li><li>High α reacts more strongly to the newest error.</li><li>Test α across a consistent grid, such as 0.1 through 0.9.</li><li>Simple exponential smoothing estimates a changing level. Its multi-period forecast remains flat unless trend is modeled separately.</li></ul></article></div>`,
+ holt:()=>`<div class="workflow-sequence"><span>Forecast</span><span>Calculate error</span><span>Update level</span><span>Measure level change</span><span>Update trend</span></div><div class="workflow-grid"><article class="workflow-block"><h4>Use explicit level and trend columns</h4><pre class="code-block">Forecast:        G3 = I2 + K2
+Error:           H3 = E3 - G3
+Level:           I3 = G3 + N$1*H3
+Change in level: J3 = I3 - I2
+Trend:           K3 = K2 + N$2*(J3-K2)</pre></article><article class="workflow-block"><h4>Keep the update order intact</h4><p>Forecast before observing the current demand. Update level from the current error, then update trend from the newly calculated change in level. α and β are independent response parameters between 0 and 1; they do not need to add to 1.</p></article></div>`,
+ regression:()=>`<div class="workflow-grid"><article class="workflow-block"><h4>Run a time-trend regression</h4><ol class="compact-list"><li>Open Data → Data Analysis → Regression.</li><li>Input Y Range = Demand.</li><li>Input X Range = Time.</li><li>Check Labels when headings are included.</li><li>Select an output range and check Residuals.</li></ol></article><article class="workflow-block"><h4>Read the useful output</h4><ul class="compact-list"><li><strong>Predicted Y</strong> is the fitted demand value.</li><li><strong>Residual</strong> is actual minus fitted value.</li><li>The intercept estimates baseline level; the Time coefficient estimates change per period.</li><li>For honest model selection, fit the regression without the holdout and apply its coefficients to the holdout time indices.</li></ul></article></div>`,
+ hw:()=>`<div class="workflow-sequence"><span>Initialize one season</span><span>Forecast the next position</span><span>Update level</span><span>Update trend</span><span>Update seasonality</span></div><div class="workflow-grid"><article class="workflow-block"><h4>Initialize multiplicative seasonality</h4><p>For a four-period season, calculate the first four factors with a fixed denominator:</p><pre class="code-block">=F2/AVERAGE($F$2:$F$5)</pre><p>The four full-precision factors should sum to 4. Use the first complete season for initialization; forecasting begins with the next seasonal cycle.</p></article><article class="workflow-block"><h4>Repeat the matching seasonal position</h4><pre class="code-block">Forecast:
+=(PreviousLevel+PreviousTrend)*PriorSeasonFactor
+
+Level:
+=Alpha*(Actual/PriorSeasonFactor)
+ +(1-Alpha)*(PreviousLevel+PreviousTrend)
+
+Seasonal factor:
+=Gamma*(Actual/CurrentLevel)
+ +(1-Gamma)*PriorSeasonFactor</pre><p>α, β, and γ independently control level, trend, and seasonal responsiveness.</p></article></div>`,
+ dummy:()=>`<div class="workflow-grid"><article class="workflow-block"><h4>Encode each seasonal position</h4><table class="sheet-table"><thead><tr><th>Position</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>2</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>3</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>4</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></article><article class="workflow-block"><h4>Avoid the dummy-variable trap</h4><p>With an intercept, use Time, D1, D2, and D3 as explanatory variables and omit D4 as the reference category. Including all four dummies with an intercept creates perfect multicollinearity. The Time coefficient estimates trend; each included dummy estimates a seasonal difference relative to D4.</p></article></div>`
+};
+const sasWorkflowGuides={
+ prepare:()=>`<div class="workflow-sequence"><span>Upload file</span><span>Import data</span><span>Save to a library</span><span>Rename variables</span><span>Define the time interval</span></div><div class="workflow-grid"><article class="workflow-block"><h4>Separate files from SAS data sets</h4><p>Uploading a CSV places a file on the SAS server. Importing converts that file into a SAS data set. Save reusable data in a permanent library rather than relying only on temporary <span class="mono">WORK</span>.</p></article><article class="workflow-block"><h4>Prepare a clean modeling table</h4><pre class="code-block">data mylib.demand_analysis;
+  set mylib.imported
+    (rename=(observation_date=date value=demand));
+  t = _N_;
+run;</pre><p>Verify that date is a SAS date, demand is numeric, observations are ordered, and the interval has no unintended gaps.</p></article></div>`,
+ baseline:()=>`<div class="workflow-grid"><article class="workflow-block"><h4>Create naïve and moving-average forecasts</h4><pre class="code-block">lag_1 = lag1(demand);
+lag_2 = lag2(demand);
+naive = lag_1;
+if t &gt;= 3 then sma2=(lag_1+lag_2)/2;</pre><p>Additional <span class="mono">lag3</span>, <span class="mono">lag4</span>, and <span class="mono">lag5</span> variables support longer windows.</p></article><article class="workflow-block"><h4>Summarize and inspect errors</h4><pre class="code-block">error = demand-forecast;
+absolute_error = abs(error);
+squared_error = error*error;
+ape = absolute_error/demand;
+
+proc means data=work.forecasts mean;
+  var error absolute_error squared_error ape;
+run;</pre><p>Use <span class="mono">PROC SGPLOT</span> to inspect lag, missed peaks, structural breaks, and persistent bias.</p></article></div>`,
+ esm:()=>`<div class="workflow-grid"><article class="workflow-block"><h4>Match the ESM specification to the pattern</h4><table class="sheet-table"><thead><tr><th>MODEL=</th><th>Components</th></tr></thead><tbody><tr><td class="mono">addseasonal</td><td>Level + additive seasonality</td></tr><tr><td class="mono">multseasonal</td><td>Level + multiplicative seasonality</td></tr><tr><td class="mono">winters</td><td>Level + trend + multiplicative seasonality</td></tr><tr><td class="mono">addwinters</td><td>Level + trend + additive seasonality</td></tr></tbody></table></article><article class="workflow-block"><h4>State the interval and forecast region</h4><pre class="code-block">proc esm data=work.demand outfor=work.esm_out
+         back=12 lead=12;
+  id month interval=month;
+  forecast demand / model=winters;
+run;</pre><p>Quarterly, monthly, and weekly series require different interval definitions and seasonal-cycle lengths.</p></article></div>`,
+ regression:()=>`<div class="workflow-grid"><article class="workflow-block"><h4>Fit trend regression</h4><pre class="code-block">proc reg data=work.train outest=work.reg_est;
+  model demand=t;
+  output out=work.reg_fit
+         p=forecast r=residual;
+quit;</pre><p>The output table exposes fitted values and residuals for diagnostic work.</p></article><article class="workflow-block"><h4>Add seasonal categories</h4><p>Create <em>s</em> − 1 dummy variables when the model includes an intercept. Monthly data typically use 11 month dummies; a four-position seasonal cycle uses three. Apply the frozen coefficients to the holdout rather than refitting on test observations.</p></article></div>`,
+ validation:()=>`<div class="warning"><strong>Model selection belongs in the forecast region.</strong> Calibration fit shows how well a model reconstructs known history. Holdout error shows how it behaves when the outcomes were unavailable at estimation time.</div><div class="workflow-grid" style="margin-top:.85rem"><article class="workflow-block"><h4>Use one comparison window</h4><ol class="compact-list"><li>Choose a common holdout.</li><li>Fit every candidate on the same training region.</li><li>Forecast the same holdout periods.</li><li>Compare MFE, MAD, MSE, MAPE, residual pattern, and decision cost.</li><li>Choose the method, then refit it using all currently known observations.</li></ol></article><article class="workflow-block"><h4>Read BACK and LEAD carefully</h4><p>In <span class="mono">PROC ESM</span>, <span class="mono">BACK=n</span> begins a multistep forecast region <em>n</em> observations before the end of the input series. <span class="mono">LEAD=n</span> controls the forecast horizon. Use forecast-region statistics for method comparison.</p></article></div>`
+};
+function initGuideTabs({tabsSelector,panelSelector,dataAttribute,guides,defaultKey,idPrefix}){const buttons=$$(tabsSelector+' button'),panel=$(panelSelector);const render=key=>{const guide=guides[key]||guides[defaultKey];buttons.forEach(button=>{const active=button.getAttribute(dataAttribute)===key;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1});panel.innerHTML=guide();panel.setAttribute('aria-labelledby',`${idPrefix}-${key}`)};buttons.forEach((button,index)=>{const key=button.getAttribute(dataAttribute);button.id=`${idPrefix}-${key}`;button.addEventListener('click',()=>render(key));button.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].focus();render(buttons[next].getAttribute(dataAttribute))})});render(defaultKey)}
+function initExcelWorkflow(){initGuideTabs({tabsSelector:'#excelWorkflowTabs',panelSelector:'#excelWorkflowPanel',dataAttribute:'data-excel-workflow',guides:excelWorkflowGuides,defaultKey:'generate',idPrefix:'excel-workflow'})}
+function initSasWorkflow(){initGuideTabs({tabsSelector:'#sasWorkflowTabs',panelSelector:'#sasWorkflowPanel',dataAttribute:'data-sas-workflow',guides:sasWorkflowGuides,defaultKey:'prepare',idPrefix:'sas-workflow'})}
 function sasDataCode(){const lines=activeData().map(d=>`${d3.timeFormat('%Y%m')(d.date)} ${d.value}`).join('\n');return `data work.demand;
   format month yymmn6.;
   input month :yymmn6. demand;
@@ -628,7 +721,7 @@ run;
 run;`}
 const sasCodeContexts={
  data:'Browser dataset exported as SAS DATALINES, followed by the page’s current training/holdout split.',
- class9:'Clean reconstruction of the live Class 9 ECOMNSA quarterly lab. The revised slide deck uses SMA3; this tab preserves the live SMA2 sequence.',
+ class9:'Quarterly moving-average workflow with a naïve forecast, SMA2, error measures, PROC MEANS, PROC SGPLOT, and an introductory multiplicative-seasonal ESM example.',
  timeseries:'Regularizes the monthly ID variable and verifies the calendar interval before modeling.',
  method:'Method-specific teaching code for the currently selected browser method. Parameters and holdout length update with the controls.',
  reg:'Time-trend regression fit on work.train, then applied to work.holdout without refitting.'
@@ -719,7 +812,7 @@ function initNav(){const sections=$$('[data-title]'),nav=$('#sectionNav'),track=
 function initStoryObserver(){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!matchMedia('(max-width:1050px)').matches){const steps=$$('.story-step'),index=steps.indexOf(e.target);if(index>=0&&index!==storyStepIndex())activateStoryStep(index)}}),{rootMargin:'-38% 0px -48% 0px',threshold:.1});$$('.story-step').forEach(s=>obs.observe(s))}
 function bind(){
  $('#seriesSelect').addEventListener('change',e=>setSeries(e.target.value));$('#csvUpload').addEventListener('change',e=>e.target.files[0]&&uploadCsv(e.target.files[0]));$('#downloadCsv').addEventListener('click',downloadCsv);$('#restoreData').addEventListener('click',()=>{datasets=makeIncluded();state.trainLength=48;state.horizon=12;state.origin=Math.min(state.trainLength-1,Math.max(23,minimumOrigin()));state.step=0;setCsvStatus('Included data restored.',false);renderAll(true)});$$('#methodButtons button').forEach(b=>b.addEventListener('click',()=>setMethod(b.dataset.method)));$('#playBtn').addEventListener('click',play);$('#stepBtn').addEventListener('click',step);$('#resetBtn').addEventListener('click',reset);const sasButtons=$$('#sasTabs button');sasButtons.forEach((button,index)=>{button.addEventListener('click',()=>renderSasCode(button.dataset.code));button.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?sasButtons.length-1:(index+(event.key==='ArrowRight'?1:-1)+sasButtons.length)%sasButtons.length;sasButtons[next].focus();renderSasCode(sasButtons[next].dataset.code)})});['objectInput','infoInput','horizonInput','decisionInput'].forEach(id=>$('#'+id).addEventListener('change',updateFraming));$('#alphaCompare').addEventListener('input',e=>{$('#alphaCompareOut').value=(+e.target.value).toFixed(2);renderSensitivity()});$('#windowCompare').addEventListener('input',e=>{$('#windowCompareOut').value=e.target.value;renderSensitivity()});$('#judgmentSlider').addEventListener('input',e=>{state.judgment=+e.target.value/100;$('#judgmentOut').value=`${+e.target.value>=0?'+':''}${e.target.value}%`;renderFva()});['treePattern','treeLength','treeHorizon','treePriority'].forEach(id=>$('#'+id).addEventListener('change',updateDecision));window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(e.code==='Space'){e.preventDefault();play()}else if(e.key==='ArrowRight'){e.preventDefault();step()}else if(e.key.toLowerCase()==='r'){reset()}});let resizeFrame=0;window.addEventListener('resize',()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>{syncStoryPager();renderAll(false)})})}
-initNav();bind();renderStaticFormulas();bindParams();renderExercises();initWorkflowGuides();renderSasCode('data');updateDecision();syncMethodButtons();initStoryControls();updateFraming();initStoryObserver();renderAll(true);
+initNav();bind();renderStaticFormulas();bindParams();renderExercises();initExcelWorkflow();initSasWorkflow();renderSasCode('data');updateDecision();syncMethodButtons();initStoryControls();updateFraming();initStoryObserver();renderAll(true);
 });
 </script>
 </body>
