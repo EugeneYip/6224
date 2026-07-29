@@ -1,53 +1,494 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#FCFAF2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1A1816" media="(prefers-color-scheme: dark)" />
-    <script>
-      (function(){try{var s=localStorage.getItem("aiweb-theme");var d=s?s==="dark":matchMedia("(prefers-color-scheme:dark)").matches;if(d)document.documentElement.classList.add("dark")}catch(e){}})();
-    </script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive scrollytelling course on level, trend, seasonality, Excel, SAS, and forecast evaluation.">
+<title>Forecasting Is Not One Formula — Level, Trend, Seasonality</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.css">
+<style>
+:root{
+  --paper:#fbfaf4; --paper-2:#f4f1e7; --ink:#1f2933; --muted:#607080; --rule:#c9c6b8;
+  --blue:#235b8c; --blue-2:#dceaf5; --red:#a6463a; --red-2:#f3dfdb; --green:#42745a;
+  --amber:#9a6d1f; --holdout:#efe8d8; --focus:#111827; --shadow:0 8px 30px rgba(31,41,51,.08);
+  --grid:rgba(57,87,112,.09); --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+a{color:var(--blue)}
+button,input,select,textarea{font:inherit}
+button,input,select{min-height:40px}
+button{border:1px solid #8f978f;background:#fff;color:var(--ink);border-radius:9px;padding:.55rem .8rem;cursor:pointer}
+button:hover{background:#f0f4f6} button:active{transform:translateY(1px)}
+button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.primary:hover{background:#35414b}
+button[aria-pressed="true"], .segmented button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+input[type="range"]{accent-color:var(--blue)}
+input[type="number"],input[type="text"],select{border:1px solid #9aa3aa;border-radius:7px;background:#fff;padding:.42rem .55rem;color:var(--ink)}
+:focus-visible{outline:3px solid rgba(35,91,140,.35);outline-offset:2px}
+.skip-link{position:absolute;top:-100px;left:1rem;background:#fff;padding:.6rem;z-index:1000}.skip-link:focus{top:1rem}
+#dependencyBanner{display:none;position:fixed;inset:auto 1rem 1rem 1rem;z-index:999;background:#fff4d6;border:1px solid #a77a2b;padding:.8rem 1rem;border-radius:10px;box-shadow:var(--shadow)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(251,250,244,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.topbar-inner{max-width:1450px;margin:auto;display:flex;gap:1rem;align-items:center;padding:.65rem 1rem}
+.brand{font-family:Georgia,serif;font-weight:700;white-space:nowrap}.brand small{font-family:inherit;font-weight:400;color:var(--muted)}
+.progress-track{height:4px;flex:1;background:#e2dfd4;border-radius:4px;overflow:hidden}.progress-bar{height:100%;width:0;background:var(--blue)}
+.nav-select{max-width:260px}
+main{max-width:1450px;margin:auto;padding:0 1rem 5rem}
+.hero{min-height:82vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:2.2rem;align-items:center;padding:5rem 0 3rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;color:var(--red);font-weight:800}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.12;margin:.4rem 0 1rem}
+h1{font-size:clamp(3rem,6vw,6.5rem);max-width:1000px}h2{font-size:clamp(2rem,4vw,4rem)}h3{font-size:1.45rem}
+.lede{font-size:clamp(1.05rem,1.5vw,1.35rem);max-width:860px;color:#3d4b56}
+.hero-notes{display:flex;gap:.55rem;flex-wrap:wrap;margin:1.4rem 0}.badge{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--rule);background:#fff;padding:.25rem .55rem;border-radius:999px;font-size:.78rem;font-weight:700;color:#42515d}
+.badge.calc{background:var(--blue-2);border-color:#a9c7dc}.badge.user{background:#e7efe9;border-color:#aac2b1}.badge.schematic{background:#f2ead7;border-color:#cfbd8e}.badge.output{background:#ede5f1;border-color:#c7afd1}
+.hero-panel,.card{background:rgba(255,255,255,.92);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero-panel{padding:1rem}.pattern-mini{display:grid;grid-template-columns:1fr;gap:.8rem}.mini-chart{padding:.7rem;border:1px solid #dedbd0;border-radius:10px;background:#fff}.mini-chart h3{font-size:1rem;margin:0 0 .2rem}.mini-chart p{font-size:.85rem;color:var(--muted);margin:.1rem 0}
+.section{padding:5.5rem 0 2rem;scroll-margin-top:70px}.section-header{max-width:950px;margin-bottom:2rem}.section-header p{font-size:1.08rem;color:#45545f}
+.story-grid{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(500px,1.2fr);gap:2rem;align-items:start}.story-steps{display:grid;gap:45vh;padding-bottom:40vh}.story-step{background:rgba(255,255,255,.94);border:1px solid var(--rule);border-left:5px solid #a7a69e;border-radius:12px;padding:1.15rem 1.2rem;box-shadow:var(--shadow);transition:.25s}.story-step.active{border-left-color:var(--blue);transform:translateX(6px)}
+.sticky-viz{position:sticky;top:88px}.chart-card{padding:1rem}.chart-card svg{display:block;width:100%;height:auto}.chart-titleline{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap}.chart-summary{font-size:.85rem;color:var(--muted);max-width:500px}
+.controls{display:flex;flex-wrap:wrap;gap:.7rem;align-items:end}.control{display:grid;gap:.25rem;min-width:130px}.control label{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:#52616d}.control output{font-variant-numeric:tabular-nums;font-weight:800}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.card{padding:1.1rem}.card p:last-child{margin-bottom:0}.note{border-left:4px solid var(--amber);background:#fff8e6;padding:.8rem 1rem;border-radius:7px}.warning{border-left:4px solid var(--red);background:#fff0ed;padding:.8rem 1rem;border-radius:7px}
+.formula{background:#fff;border:1px solid #d5d1c6;border-radius:10px;padding:.9rem 1rem;overflow:auto;font-size:1.08rem}.formula .raw{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem;color:var(--muted)}
+.method-lab{display:grid;grid-template-columns:360px minmax(0,1fr);gap:1.2rem}.method-sidebar{display:grid;gap:.9rem;align-content:start;position:sticky;top:88px}.method-buttons{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}.method-buttons button{text-align:left;font-size:.88rem}.parameter-panel{display:grid;gap:.8rem;padding-top:.6rem;border-top:1px solid var(--rule)}
+.animation-bar{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;padding:.75rem;background:var(--paper-2);border:1px solid var(--rule);border-radius:10px}.kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid #9ea5aa;border-bottom-width:2px;border-radius:5px;background:#fff;padding:.05rem .35rem;font-size:.77rem}
+.metric-strip{display:grid;grid-template-columns:repeat(6,minmax(105px,1fr));gap:.55rem;margin-top:.9rem}.metric{border:1px solid #d7d3c7;background:#fff;border-radius:9px;padding:.65rem}.metric span{display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;font-weight:800}.metric strong{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.table-wrap{overflow:auto;border:1px solid var(--rule);border-radius:10px;background:#fff;max-height:620px}.sheet-table{border-collapse:separate;border-spacing:0;width:100%;font-size:.83rem;font-variant-numeric:tabular-nums}.sheet-table th,.sheet-table td{border-right:1px solid #ddd9ce;border-bottom:1px solid #ddd9ce;padding:.42rem .5rem;white-space:nowrap}.sheet-table th{position:sticky;top:0;background:#e9edf0;z-index:2;text-align:left}.sheet-table tr.holdout td{background:var(--holdout)}.sheet-table td.formula-cell{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#365b75}.sheet-table td.revealed{animation:cellReveal .35s ease both}.sheet-table tr.current td{outline:2px solid rgba(35,91,140,.55);outline-offset:-2px}.sheet-table input{min-height:30px;width:92px;padding:.25rem .35rem;font-size:.82rem}.row-index{background:#f1f1ec;color:#66737d;text-align:right}
+@keyframes cellReveal{from{background:#fff0a8;opacity:.25}to{opacity:1}}
+.code-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.7rem}.code-block{background:#1f252b;color:#e8edf1;border-radius:10px;padding:1rem;overflow:auto;min-height:190px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}.code-block .comment{color:#9fb1bc}
+.equiv-grid{display:grid;grid-template-columns:1.1fr 1.2fr 1.35fr .7fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden}.equiv-grid>div{background:#fff;padding:.8rem;min-width:0}.equiv-grid .head{background:#e9edf0;font-weight:800;text-transform:uppercase;font-size:.75rem;letter-spacing:.05em}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.score-table{border-collapse:collapse;width:100%;background:#fff}.score-table th,.score-table td{border:1px solid var(--rule);padding:.55rem;text-align:center;font-size:.86rem}.score-table th:first-child,.score-table td:first-child{text-align:left;position:sticky;left:0;background:#fff}.rank-1{background:#dfeee5!important;font-weight:800}.rank-2{background:#edf3e9!important}.rank-3{background:#f6f1dd!important}
+.error-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}.error-card{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--red);border-radius:10px;padding:1rem}.error-card h3{font-size:1.1rem}.error-card p{font-size:.9rem}
+.decision-panel{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.decision-output{background:#fff;border:2px solid var(--blue);border-radius:12px;padding:1.2rem;min-height:180px}.decision-output strong{font-family:Georgia,serif;font-size:1.5rem}
+.exercise{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:1rem;margin:.8rem 0}.exercise fieldset{border:0;padding:0;margin:0}.exercise legend{font-family:Georgia,serif;font-weight:700;font-size:1.12rem;margin-bottom:.6rem}.choice{display:flex;align-items:flex-start;gap:.45rem;margin:.35rem 0}.feedback{margin-top:.7rem;padding:.65rem;border-radius:8px;display:none}.feedback.good{display:block;background:#e3f1e7;border:1px solid #8db79a}.feedback.bad{display:block;background:#f8e2de;border:1px solid #c48d83}.hint,.solution{display:none;margin-top:.6rem;padding:.7rem;background:#f4f1e7;border-radius:8px}.hint.open,.solution.open{display:block}
+.legend{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}.legend span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:.35rem;vertical-align:middle;background:var(--c)}
+footer{border-top:1px solid var(--rule);padding:2rem 0;color:#4b5964;font-size:.9rem}.source-list{columns:2;column-gap:2rem}
+.axis path,.axis line{stroke:#9ca6ad}.axis text{fill:#53616c;font-size:11px}.gridline line{stroke:#d8d9d5;stroke-opacity:.7}.gridline path{display:none}.actual-line{fill:none;stroke:#222f38;stroke-width:2.6}.forecast-line{fill:none;stroke:var(--blue);stroke-width:2.6}.holdout-line{fill:none;stroke:#222f38;stroke-width:2.6;stroke-dasharray:5 4}.origin-line{stroke:var(--red);stroke-width:1.5;stroke-dasharray:4 4}.residual-zero{stroke:#56636c}.tooltip{position:fixed;pointer-events:none;background:#172029;color:#fff;padding:.45rem .6rem;border-radius:7px;font-size:.78rem;opacity:0;z-index:100}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:1050px){.hero,.story-grid,.method-lab,.decision-panel{grid-template-columns:1fr}.sticky-viz,.method-sidebar{position:relative;top:auto}.story-steps{gap:2rem;padding-bottom:0}.metric-strip{grid-template-columns:repeat(3,1fr)}.error-cards{grid-template-columns:repeat(2,1fr)}.source-list{columns:1}}
+@media(max-width:700px){main{padding-left:.65rem;padding-right:.65rem}.topbar-inner{flex-wrap:wrap}.progress-track{order:3;flex-basis:100%}.hero{padding-top:3rem}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.metric-strip{grid-template-columns:repeat(2,1fr)}.error-cards{grid-template-columns:1fr}.equiv-grid{grid-template-columns:1fr}.equiv-grid .head{display:none}.equiv-grid>div::before{content:attr(data-label);display:block;text-transform:uppercase;font-size:.68rem;font-weight:800;color:var(--muted);margin-bottom:.25rem}.nav-select{max-width:100%;flex:1}.source-list{columns:1}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{body{background:#fff;font-size:10pt}.topbar,.animation-bar,.method-sidebar button,.controls button,.upload-actions,.exercise button,.progress-track{display:none!important}.hero{min-height:auto;display:block;padding:1rem 0}.section{padding:1.2rem 0;break-inside:avoid}.story-grid,.method-lab,.grid-2,.grid-3,.grid-4,.decision-panel{display:block}.story-steps{padding:0}.story-step,.card,.hero-panel{box-shadow:none;break-inside:avoid;margin:.5rem 0}.sticky-viz,.method-sidebar{position:static}.table-wrap{max-height:none;overflow:visible}.sheet-table{font-size:7.5pt}.source-list{columns:1}h1{font-size:28pt}h2{font-size:20pt}.badge{border-color:#777}.chart-card svg{max-height:330px}}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.1/dist/katex.min.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to course content</a>
+<div id="dependencyBanner" role="alert">D3 could not be loaded. The document remains readable, but interactive charts require an internet connection for the embedded library reference.</div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Forecasting Notebook <small>· SCHM 6224 companion</small></div>
+    <select id="sectionNav" class="nav-select" aria-label="Jump to course section"></select>
+    <div class="progress-track" aria-label="Reading progress"><div id="progressBar" class="progress-bar"></div></div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" id="opening" data-title="Opening">
+  <div>
+    <div class="eyebrow">Interactive scrollytelling course</div>
+    <h1>Forecasting Is Not One Formula</h1>
+    <p class="lede"><strong>Level, trend, and seasonality are different demand structures.</strong> This course keeps them separate, compares them only when useful, and builds the complete workflow from forecast definition to holdout evaluation, Excel implementation, and SAS Studio code.</p>
+    <div class="hero-notes">
+      <span class="badge schematic">Teaching schematic</span><span class="badge calc">Calculated from included data</span><span class="badge user">Editable and user-generated</span><span class="badge output">Representative software output</span>
+    </div>
+    <p><strong>Keyboard:</strong> <span class="kbd">Space</span> play/pause, <span class="kbd">→</span> step, <span class="kbd">R</span> reset. The shortcuts are ignored while typing in a field.</p>
+  </div>
+  <div class="hero-panel" aria-label="Three demand pattern examples">
+    <div class="pattern-mini">
+      <div class="mini-chart"><h3>Stable level</h3><p>Variation around a roughly constant mean.</p><svg id="miniLevel" role="img" aria-label="Stable level demand series"></svg></div>
+      <div class="mini-chart"><h3>Trend</h3><p>A persistent direction of change over time.</p><svg id="miniTrend" role="img" aria-label="Trending demand series"></svg></div>
+      <div class="mini-chart"><h3>Seasonality</h3><p>A recurring pattern tied to the calendar interval.</p><svg id="miniSeasonal" role="img" aria-label="Seasonal demand series"></svg></div>
+    </div>
+  </div>
+</section>
 
-    <!--
-      Replace the title, description, and other meta tags below with your own.
-      See the README "Customize" section for details.
-    -->
-    <title>My Website</title>
-    <meta name="description" content="Co-work website developed with AI, supported by aiweb.eugeneyip.com" />
-    <meta name="author" content="Eugene Yip" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="canonical" href="https://aiweb.eugeneyip.com/" />
+<section class="section" id="framing" data-title="1. Forecast object and information set">
+  <div class="section-header"><div class="eyebrow">1 · Frame the problem before calculating</div><h2>Forecast Object and Information Set</h2><p>A method cannot be judged until the forecast object, users, horizon, aggregation level, data availability, and decision context are explicit.</p></div>
+  <div class="grid-3">
+    <article class="card"><span class="badge schematic">Teaching schematic</span><h3>Forecast object</h3><p><strong>Event outcome:</strong> timing known, outcome uncertain.<br><strong>Event timing:</strong> outcome known, timing uncertain.<br><strong>Time series:</strong> historical observations projected into future periods.</p></article>
+    <article class="card"><span class="badge schematic">Teaching schematic</span><h3>Information set</h3><p><strong>Univariate:</strong> only the series’ own history.<br><strong>Multivariate:</strong> adds predictors such as price, promotion, weather, or economic variables.</p></article>
+    <article class="card"><span class="badge schematic">Teaching schematic</span><h3>Forecast statement</h3><p><strong>Point:</strong> one number.<br><strong>Range:</strong> an interval.<br><strong>Density:</strong> a probability distribution. More information can support richer decisions, but is harder to communicate.</p></article>
+  </div>
+  <div class="card" style="margin-top:1rem">
+    <h3>Define this course’s forecast</h3>
+    <div class="grid-4">
+      <label class="control">Business object<select id="objectInput"><option>Monthly unit demand</option><option>Monthly revenue</option><option>Monthly orders</option></select></label>
+      <label class="control">Information set<select id="infoInput"><option>Univariate history only</option><option>History plus explanatory variables</option></select></label>
+      <label class="control">Forecast horizon<select id="horizonInput"><option value="3">3 months</option><option value="6">6 months</option><option value="12" selected>12 months</option></select></label>
+      <label class="control">Decision supported<select id="decisionInput"><option>Inventory and capacity planning</option><option>Budgeting</option><option>Staffing</option><option>Sales target discussion</option></select></label>
+    </div>
+    <p id="framingStatement" class="note" aria-live="polite"></p>
+  </div>
+</section>
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="My Website" />
-    <meta property="og:title" content="My Website" />
-    <meta property="og:description" content="Co-work website developed with AI, supported by aiweb.eugeneyip.com" />
-    <meta property="og:url" content="https://aiweb.eugeneyip.com/" />
+<section class="section" id="patterns" data-title="2. Three patterns, three problems">
+  <div class="section-header"><div class="eyebrow">2 · Identify the time-series structure</div><h2>Three Patterns, Three Forecasting Problems</h2><p>Moving averages and simple exponential smoothing are level methods. A trend requires an explicit trend component. Recurring calendar behavior requires a seasonal component. Treating all three as interchangeable creates systematic lag or repeated seasonal error.</p></div>
+  <div class="story-grid">
+    <div class="story-steps">
+      <article class="story-step active" data-series="level" data-method="naive"><h3>Stable level: begin with a baseline</h3><p>A naïve forecast is the minimum benchmark: next period equals the latest observed demand. A more complex process must beat a reasonable baseline to demonstrate value.</p></article>
+      <article class="story-step" data-series="level" data-method="sma"><h3>Level: average recent noise</h3><p>A short moving average reacts quickly but remains noisy. A longer window is smoother but slower. Neither is designed to extrapolate a persistent trend.</p></article>
+      <article class="story-step" data-series="trend" data-method="ses"><h3>Trend: watch a level model lag</h3><p>Simple exponential smoothing can respond to change, especially with high alpha, but its multi-step forecast remains flat. A rising series therefore exposes the method’s structural mismatch.</p></article>
+      <article class="story-step" data-series="trend" data-method="regression"><h3>Trend: estimate the slope explicitly</h3><p>Time-series regression models demand as an intercept plus change per period. The slope extends the direction into the holdout horizon.</p></article>
+      <article class="story-step" data-series="seasonality" data-method="seasonal"><h3>Seasonality: identify the repeating clock</h3><p>Multiplicative seasonal indices measure demand relative to an estimated trend. Each month receives a factor above or below 1.0.</p></article>
+      <article class="story-step" data-series="seasonality" data-method="hw"><h3>Level + trend + seasonality</h3><p>Holt-Winters updates level, trend, and seasonal factors each period. It is not “better” by definition; it is appropriate only when those components are present and stable enough to extrapolate.</p></article>
+    </div>
+    <div class="sticky-viz">
+      <div class="card chart-card">
+        <div class="chart-titleline"><div><span class="badge calc">Calculated from included data</span><h3 id="storyChartTitle">Stable level · Naïve baseline</h3></div><p id="storyChartSummary" class="chart-summary"></p></div>
+        <svg id="storyChart" role="img" aria-label="Actual demand and forecast chart"></svg>
+        <div class="legend"><span style="--c:#222f38">Training actual</span><span style="--c:#222f38">Holdout actual (dashed)</span><span style="--c:#235b8c">Fixed-origin forecast</span><span style="--c:#a6463a">Forecast origin</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="My Website" />
-    <meta name="twitter:description" content="Co-work website developed with AI, supported by aiweb.eugeneyip.com" />
-    <!--
-      Google Analytics — uncomment and replace G-XXXXXXXXXX with your
-      Measurement ID. Left commented so the template doesn't send hits
-      to a non-existent property on every page load.
-    -->
-    <!--
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX');
-    </script>
-    -->
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<section class="section" id="data" data-title="3. Editable dataset">
+  <div class="section-header"><div class="eyebrow">3 · Data workspace</div><h2>Editable Monthly Demand Dataset</h2><p>The included workbook has 60 monthly observations per series: 48 training periods and a 12-period holdout. Edit any observation or upload a CSV; all methods, metrics, charts, and exercises recalculate immediately.</p></div>
+  <div class="card">
+    <div class="controls upload-actions">
+      <label class="control">Active series<select id="seriesSelect"><option value="level">Stable level</option><option value="trend">Trend</option><option value="seasonality">Seasonality</option></select></label>
+      <label class="control">CSV upload<input id="csvUpload" type="file" accept=".csv,text/csv" aria-describedby="csvHelp"></label>
+      <button id="downloadCsv">Download current CSV</button>
+      <button id="restoreData">Restore included data</button>
+      <span id="csvHelp" class="chart-summary">Accepted: <span class="mono">date,demand</span> or <span class="mono">date,level,trend,seasonality</span>. At least 24 rows; the last 20% becomes holdout.</span>
+    </div>
+    <div id="dataTableWrap" class="table-wrap" style="margin-top:1rem"></div>
+  </div>
+</section>
+
+<section class="section" id="methodLab" data-title="4. Method laboratory">
+  <div class="section-header"><div class="eyebrow">4 · Calculate, animate, and compare</div><h2>Forecasting Method Laboratory</h2><p>Select a method, adjust its parameters, move the forecast origin, and reveal calculations period by period. The holdout evaluation always fits only the training data.</p></div>
+  <div class="method-lab">
+    <aside class="method-sidebar">
+      <div class="card">
+        <h3>Method</h3>
+        <div class="method-buttons" id="methodButtons">
+          <button data-method="naive">Naïve</button><button data-method="sma">Simple moving average</button>
+          <button data-method="wma">Weighted moving average</button><button data-method="ses">Simple exponential smoothing</button>
+          <button data-method="regression">Linear-trend regression</button><button data-method="seasonal">Seasonal indices</button>
+          <button data-method="holt">Holt</button><button data-method="hw">Holt-Winters</button>
+        </div>
+        <div id="parameterPanel" class="parameter-panel"></div>
+      </div>
+      <div class="card">
+        <h3>Animation</h3>
+        <div class="animation-bar">
+          <button id="playBtn" class="primary" aria-pressed="false">Play</button><button id="stepBtn">Step</button><button id="resetBtn">Reset</button>
+        </div>
+        <p class="chart-summary">Origin: <strong id="originLabel"></strong><br>Reveal step: <strong id="stepLabel"></strong></p>
+      </div>
+    </aside>
+    <div class="grid-2" style="align-items:start">
+      <div class="card chart-card" style="grid-column:1/-1">
+        <div class="chart-titleline"><div><span class="badge calc">Calculated from included data</span><h3 id="mainChartTitle"></h3></div><p id="mainChartSummary" class="chart-summary"></p></div>
+        <svg id="mainChart" role="img" aria-label="Animated actual versus forecast chart"></svg>
+      </div>
+      <div class="card">
+        <span class="badge calc">Calculated from included data</span><h3>Formula and numerical substitution</h3>
+        <div id="methodFormula" class="formula"></div>
+        <div id="symbolDefinitions" style="margin-top:.75rem"></div>
+        <div id="numericSubstitution" class="note" style="margin-top:.75rem"></div>
+      </div>
+      <div class="card chart-card">
+        <span class="badge calc">Calculated from included data</span><h3>Training residuals</h3>
+        <svg id="residualChart" role="img" aria-label="Residual plot"></svg>
+        <p class="chart-summary">Residual = actual − one-step forecast. Persistent same-sign errors indicate bias; patterns indicate structure the model has not captured.</p>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <span class="badge calc">Calculated from included data</span><h3>Holdout metrics</h3>
+        <div id="metricStrip" class="metric-strip"></div>
+        <div id="mapeWarning" class="warning" style="display:none;margin-top:.8rem"></div>
+      </div>
+      <div class="card" style="grid-column:1/-1">
+        <span class="badge user">Editable and user-generated</span><h3>Spreadsheet-style calculation grid</h3>
+        <p class="chart-summary">Cells reveal in sequence as the origin moves. Excel formulas use the visible worksheet convention: column A = period, B = actual, C = forecast.</p>
+        <div id="calcGrid" class="table-wrap"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="software" data-title="5. Excel and SAS equivalence">
+  <div class="section-header"><div class="eyebrow">5 · Translate the same operation across tools</div><h2>Excel–SAS Equivalence</h2><p>The mathematics is the method. Excel and SAS are implementations. This panel shows the selected operation, a copy-ready Excel expression, copy-ready SAS Studio code, and the value calculated in the browser.</p></div>
+  <div class="card">
+    <div id="equivalencePanel" class="equiv-grid"></div>
+  </div>
+  <div class="grid-2" style="margin-top:1rem">
+    <div class="card">
+      <span class="badge output">Representative software output</span><h3>Excel implementation notes</h3>
+      <div id="excelNotes"></div>
+    </div>
+    <div class="card">
+      <span class="badge output">Representative software output</span><h3>SAS Studio examples</h3>
+      <div class="code-tabs" id="sasTabs"><button data-code="data" class="active">DATA step</button><button data-code="timeseries">PROC TIMESERIES</button><button data-code="method">Selected method</button><button data-code="reg">PROC REG</button></div>
+      <pre id="sasCode" class="code-block" aria-label="SAS code example"></pre>
+      <p class="warning"><strong>Instructional example only.</strong> The browser does not execute SAS. The values in the SAS-style output below are calculated by this page from the included or edited dataset.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1rem">
+    <span class="badge output">Representative software output</span><h3>SAS-style performance summary</h3>
+    <div id="sasOutput" class="table-wrap"></div>
+  </div>
+</section>
+
+<section class="section" id="evaluation" data-title="6. Evaluation and holdout">
+  <div class="section-header"><div class="eyebrow">6 · Evaluate honestly</div><h2>Train, Holdout, Bias, Accuracy, and Error Structure</h2><p>A low fitted error is not proof of future accuracy. All model rankings below use a fixed-origin forecast created from training observations only and compared with the separated holdout.</p></div>
+  <div class="card" style="margin-bottom:1rem">
+    <span class="badge schematic">Formula notebook</span><h3>Error and performance formulas</h3>
+    <p class="chart-summary">Here, <em>n</em> is the number of evaluated periods. Error follows the course convention: actual minus forecast.</p>
+    <div class="grid-3" id="metricFormulaGrid">
+      <article><h4>Forecast error</h4><div class="formula static-formula" data-latex="e_t=d_t-F_t"></div><p class="chart-summary">Positive: underforecast. Negative: overforecast.</p></article>
+      <article><h4>Cumulative forecast error</h4><div class="formula static-formula" data-latex="\mathrm{CFE}_n=\sum_{t=1}^{n}e_t"></div><p class="chart-summary">Running signed error; persistent drift signals bias.</p></article>
+      <article><h4>Mean forecast error</h4><div class="formula static-formula" data-latex="\mathrm{MFE}=\frac{1}{n}\sum_{t=1}^{n}e_t"></div><p class="chart-summary">Average signed error; a bias measure, not an accuracy measure.</p></article>
+      <article><h4>Mean absolute deviation</h4><div class="formula static-formula" data-latex="\mathrm{MAD}=\frac{1}{n}\sum_{t=1}^{n}|e_t|"></div><p class="chart-summary">Average error magnitude in the original demand units.</p></article>
+      <article><h4>Mean squared error</h4><div class="formula static-formula" data-latex="\mathrm{MSE}=\frac{1}{n}\sum_{t=1}^{n}e_t^2"></div><p class="chart-summary">Squares errors, so large misses receive more weight.</p></article>
+      <article><h4>Root mean squared error</h4><div class="formula static-formula" data-latex="\mathrm{RMSE}=\sqrt{\mathrm{MSE}}"></div><p class="chart-summary">Returns squared-error performance to the original demand units.</p></article>
+      <article><h4>Mean absolute percentage error</h4><div class="formula static-formula" data-latex="\mathrm{MAPE}=\frac{100}{n}\sum_{t=1}^{n}\left|\frac{e_t}{d_t}\right|"></div><p class="chart-summary">Undefined at zero actual demand and unstable when actual demand is near zero.</p></article>
+      <article><h4>Tracking signal</h4><div class="formula static-formula" data-latex="\mathrm{TS}_n=\frac{\mathrm{CFE}_n}{\mathrm{MAD}}"></div><p class="chart-summary">Monitors cumulative signed error relative to typical absolute error.</p></article>
+      <article><h4>MAD-based forecast value added</h4><div class="formula static-formula" data-latex="\mathrm{FVA}_{\mathrm{MAD}}=\mathrm{MAD}_{\mathrm{prior}}-\mathrm{MAD}_{\mathrm{new}}"></div><p class="chart-summary">Positive: the new process step reduced error. Negative: it made the forecast worse.</p></article>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="card chart-card"><span class="badge calc">Calculated from included data</span><h3>Error-contribution heatmap</h3><svg id="errorHeatmap" role="img" aria-label="Absolute forecast error heatmap by method and holdout period"></svg></div>
+    <div class="card"><span class="badge schematic">Teaching schematic</span><h3>Why fitting and evaluation must be separated</h3><div class="warning"><strong>Data leakage:</strong> using holdout observations to choose parameters or compute seasonal factors gives the model information that was unavailable at the forecast origin.</div><p>The workflow is: fit on training data → freeze the model → forecast the holdout → compare forecast with actual → select the method → refit the selected method on all known data for a future forecast.</p></div>
+  </div>
+  <div class="card" style="margin-top:1rem"><span class="badge calc">Calculated from included data</span><h3>Method-comparison scorecard</h3><p>No universal winner is declared. Each column ranks a different objective. Rank 1 is best within that criterion and current dataset. Accuracy uses holdout RMSE; bias uses absolute holdout MFE; responsiveness compares forecast changes with actual holdout changes; stability uses the standard deviation of forecast changes; interpretability is an explicit teaching rubric rather than a statistical estimate.</p><div class="table-wrap"><table id="scoreTable" class="score-table"></table></div></div>
+</section>
+
+<section class="section" id="sensitivity" data-title="7. Responsiveness and stability">
+  <div class="section-header"><div class="eyebrow">7 · Parameter sensitivity</div><h2>Responsiveness Versus Stability</h2><p>A high alpha puts more weight on the newest observation. A longer moving-average window spreads weight over more periods. Both choices alter how quickly forecasts move and how much noise they transmit.</p></div>
+  <div class="grid-2">
+    <div class="card"><h3>Alpha experiment</h3><label class="control">Comparison alpha <input id="alphaCompare" type="range" min="0.05" max="0.95" step="0.05" value="0.85"><output id="alphaCompareOut">0.85</output></label><svg id="alphaChart" role="img" aria-label="Comparison of low and high alpha forecasts"></svg><p id="alphaExplain" class="note"></p></div>
+    <div class="card"><h3>Moving-average window experiment</h3><label class="control">Long window <input id="windowCompare" type="range" min="2" max="12" step="1" value="8"><output id="windowCompareOut">8</output></label><svg id="windowChart" role="img" aria-label="Comparison of short and long moving-average windows"></svg><p id="windowExplain" class="note"></p></div>
+  </div>
+</section>
+
+<section class="section" id="fva" data-title="8. Forecast value added">
+  <div class="section-header"><div class="eyebrow">8 · Compare each process step with doing less</div><h2>Forecast Value Added Ladder</h2><p>Forecast Value Added asks whether a step improves performance relative to a prior baseline. Here, positive FVA means a reduction in holdout MAD relative to the previous step.</p></div>
+  <div class="grid-2">
+    <div class="card chart-card"><span class="badge calc">Calculated from included data</span><h3>Naïve → statistical → judgmental adjustment</h3><svg id="fvaChart" role="img" aria-label="Forecast value added ladder"></svg></div>
+    <div class="card"><label class="control">Judgmental adjustment to selected statistical forecast<input id="judgmentSlider" type="range" min="-20" max="20" step="1" value="5"><output id="judgmentOut">+5%</output></label><p id="fvaText" class="note"></p><p class="warning">A judgmental override is not automatically value-adding. It must be evaluated against the unadjusted statistical forecast and the naïve baseline.</p></div>
+  </div>
+</section>
+
+<section class="section" id="selection" data-title="9. Model selection decision tree">
+  <div class="section-header"><div class="eyebrow">9 · Select by structure and decision need</div><h2>Model-Selection Decision Tree</h2><p>This is a teaching guide, not an automated guarantee. Data quality, structural breaks, intermittent demand, causal information, and business loss still require judgment.</p></div>
+  <div class="decision-panel">
+    <div class="card">
+      <div class="grid-2">
+        <label class="control">Pattern<select id="treePattern"><option value="level">Level only</option><option value="trend">Trend</option><option value="seasonal">Seasonality</option><option value="trendseasonal">Trend + seasonality</option><option value="unclear">Unclear / unstable</option></select></label>
+        <label class="control">Data length<select id="treeLength"><option value="short">Fewer than 2 seasons</option><option value="medium">2–4 seasons</option><option value="long">More than 4 seasons</option></select></label>
+        <label class="control">Horizon<select id="treeHorizon"><option value="short">One to three periods</option><option value="medium">Four to twelve periods</option><option value="long">Longer horizon</option></select></label>
+        <label class="control">Priority<select id="treePriority"><option value="simple">Interpretability</option><option value="responsive">Responsiveness</option><option value="stable">Stability</option><option value="accuracy">Holdout accuracy</option></select></label>
+      </div>
+    </div>
+    <div id="decisionOutput" class="decision-output" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="section" id="errors" data-title="10. Common errors">
+  <div class="section-header"><div class="eyebrow">10 · Failure modes</div><h2>Eight Common Forecasting Errors</h2><p>Each error can invalidate a technically correct formula.</p></div>
+  <div class="error-cards">
+    <article class="error-card"><h3>1. Data leakage</h3><p>Using holdout values, future promotions, or future seasonal ratios while fitting the model.</p></article>
+    <article class="error-card"><h3>2. Incorrect time order</h3><p>Sorting by demand instead of date, or reversing the series before applying lags.</p></article>
+    <article class="error-card"><h3>3. Inconsistent intervals</h3><p>Mixing daily, weekly, and monthly observations without aggregation rules.</p></article>
+    <article class="error-card"><h3>4. Missing observations</h3><p>Silently compressing the calendar so a two-month gap appears to be one period.</p></article>
+    <article class="error-card"><h3>5. Inappropriate seasonality</h3><p>Using season length 12 because the data are monthly without confirming a repeated annual pattern.</p></article>
+    <article class="error-card"><h3>6. Overfitting</h3><p>Selecting parameters on the same observations used to report performance.</p></article>
+    <article class="error-card"><h3>7. Unexamined bias</h3><p>Reporting MAD or RMSE while ignoring persistent underforecasting or overforecasting.</p></article>
+    <article class="error-card"><h3>8. Metrics without context</h3><p>Choosing a model by the smallest error without considering loss, horizon, responsiveness, stability, and operating consequences.</p></article>
+  </div>
+</section>
+
+<section class="section" id="exercises" data-title="11. Graded exercises">
+  <div class="section-header"><div class="eyebrow">11 · Practice</div><h2>Short Graded Exercises</h2><p>Use the hints only after attempting the question. Worked solutions are concise and tied to the course conventions.</p></div>
+  <div id="exerciseList"></div>
+</section>
+
+<footer id="sources" data-title="Sources and conventions">
+  <h2>Sources and Conventions</h2>
+  <p>This course is a new instructional implementation grounded in the supplied SCHM 6224 materials. Numerical values displayed in charts and tables are calculated in the browser from the included or edited dataset. SAS output is clearly labeled representative and is not executed in the browser.</p>
+  <ul class="source-list">
+    <li>SCHM 6224 Formula Sheet</li><li>SCHM 6224 Introduction to Forecasting</li><li>SCHM 6224 Moving Averages and Forecast Quality</li><li>SCHM 6224 Double Exponential Smoothing</li><li>SCHM 6224 Triple Exponential Smoothing and Time Series Decomposition</li><li>SCHM 6224 Regression Analysis</li><li>SCHM 6224 Using SAS for Forecasting</li><li>Stevenson, <em>Operations Management</em>, Forecasting chapter</li><li>Chase, <em>Demand-Driven Forecasting</em>, Chapters 3–6</li><li>Gilliland, <em>The Business Forecasting Deal</em>, Forecast Value Added</li>
+  </ul>
+  <p><strong>Error convention:</strong> <span class="mono">error = actual − forecast</span>. Positive MFE indicates underforecasting; negative MFE indicates overforecasting. <strong>FVA convention in this page:</strong> reduction in holdout MAD relative to the previous process step.</p>
+</footer>
+</main>
+<div id="tooltip" class="tooltip" role="status"></div>
+<script>
+'use strict';
+window.addEventListener('DOMContentLoaded', () => {
+if (!window.d3) { document.getElementById('dependencyBanner').style.display='block'; return; }
+const d3 = window.d3;
+const fmt1=d3.format(',.1f'), fmt2=d3.format(',.2f'), fmtPct=d3.format('.1%'), monthFmt=d3.timeFormat('%b %Y');
+const COLORS={actual:'#222f38',forecast:'#235b8c',origin:'#a6463a',holdout:'#efe8d8',positive:'#42745a',negative:'#a6463a'};
+const methodNames={naive:'Naïve',sma:'Simple moving average',wma:'Weighted moving average',ses:'Simple exponential smoothing',regression:'Linear-trend regression',seasonal:'Multiplicative seasonal indices',holt:"Holt's linear smoothing",hw:'Holt-Winters multiplicative'};
+const includedMonths=d3.timeMonth.range(new Date(2021,0,1),new Date(2026,0,1));
+const noiseA=[-3,2,1,-2,4,-1,3,-4,2,0,-2,1];
+const noiseB=[-2,1,3,-1,2,-3,4,-2,1,2,-1,0];
+const season=[.78,.82,.90,.98,1.05,1.12,1.18,1.15,1.07,.99,.90,.84];
+function makeIncluded(){
+ return {
+  level:includedMonths.map((date,i)=>({date:new Date(date),value:Math.round((100+noiseA[i%12]+((i%5)-2)*.6)*10)/10})),
+  trend:includedMonths.map((date,i)=>({date:new Date(date),value:Math.round((72+1.35*i+noiseB[i%12]*1.2)*10)/10})),
+  seasonality:includedMonths.map((date,i)=>({date:new Date(date),value:Math.round(((90+.72*i)*season[i%12]+noiseA[(i+4)%12]*.9)*10)/10}))
+ };
+}
+let datasets=makeIncluded();
+let state={series:'level',method:'naive',trainLength:48,horizon:12,origin:23,step:0,playing:false,timer:null,maWindow:3,wmaWindow:3,wmaWeights:[.55,.30,.15],alpha:.30,beta:.20,gamma:.20,seasonLength:12,judgment:.05};
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const activeData=()=>datasets[state.series];
+const values=(limit=null)=>activeData().slice(0,limit??activeData().length).map(d=>+d.value);
+const dates=()=>activeData().map(d=>d.date);
+const mean=a=>a.length?d3.mean(a):NaN;
+const sum=a=>d3.sum(a);
+const safeNum=x=>Number.isFinite(x)?x:null;
+function normalizeWeights(w,n){let a=w.slice(0,n).map(x=>Math.max(0,+x||0));while(a.length<n)a.push(0);let s=sum(a);return s>0?a.map(x=>x/s):Array(n).fill(1/n)}
+function linearFit(y){const n=y.length,x=d3.range(1,n+1),xm=mean(x),ym=mean(y);const den=sum(x.map(v=>(v-xm)**2));const slope=den?sum(x.map((v,i)=>(v-xm)*(y[i]-ym)))/den:0;return {intercept:ym-slope*xm,slope,predict:t=>ym-slope*xm+slope*t}}
+function naiveFitted(y){return y.map((v,i)=>i?y[i-1]:null)}
+function naiveFuture(y,h){return Array(h).fill(y[y.length-1])}
+function smaFitted(y,n){return y.map((v,i)=>i>=n?mean(y.slice(i-n,i)):null)}
+function smaFuture(y,h,n){const f=mean(y.slice(-n));return Array(h).fill(f)}
+function wmaFitted(y,w){const n=w.length;return y.map((v,i)=>i>=n?sum(w.map((wt,j)=>wt*y[i-1-j])):null)}
+function wmaFuture(y,h,w){const f=sum(w.map((wt,j)=>wt*y[y.length-1-j]));return Array(h).fill(f)}
+function sesFit(y,a){const f=Array(y.length).fill(null);let level=y[0];for(let t=1;t<y.length;t++){f[t]=level;level=a*y[t]+(1-a)*level}return {fitted:f,level,future:h=>Array(h).fill(level)}}
+function holtFit(y,a,b){const f=Array(y.length).fill(null);let level=y[0],trend=y.length>1?y[1]-y[0]:0;const levels=[level],trends=[trend];for(let t=1;t<y.length;t++){f[t]=level+trend;const old=level;level=a*y[t]+(1-a)*(level+trend);trend=b*(level-old)+(1-b)*trend;levels.push(level);trends.push(trend)}return {fitted:f,level,trend,levels,trends,future:h=>d3.range(1,h+1).map(k=>level+k*trend)}}
+function seasonalDecomp(y,s){const fit=linearFit(y);const ratios=y.map((v,i)=>v/fit.predict(i+1));let idx=d3.range(s).map(m=>mean(ratios.filter((_,i)=>i%s===m)));const norm=mean(idx);idx=idx.map(v=>v/norm);const fitted=y.map((v,i)=>fit.predict(i+1)*idx[i%s]);return {fitted,indices:idx,fit,future:h=>d3.range(1,h+1).map(k=>fit.predict(y.length+k)*idx[(y.length+k-1)%s])}}
+function hwFit(y,s,a,b,g){if(y.length<Math.max(2*s,s+2))return holtFit(y,a,b);const seasonAvgs=[];for(let k=0;k+ s<=y.length;k+=s)seasonAvgs.push(mean(y.slice(k,k+s)));let seas=d3.range(s).map(m=>mean(seasonAvgs.map((av,k)=>y[k*s+m]/av).filter(Number.isFinite)));const sm=mean(seas);seas=seas.map(v=>v/sm);let level=seasonAvgs[0],trend=(seasonAvgs[1]-seasonAvgs[0])/s;const fitted=Array(y.length).fill(null),levels=Array(s).fill(level),trends=Array(s).fill(trend),seasonHistory=seas.slice();for(let t=s;t<y.length;t++){const si=t%s;fitted[t]=(level+trend)*seas[si];const oldLevel=level;level=a*(y[t]/seas[si])+(1-a)*(level+trend);trend=b*(level-oldLevel)+(1-b)*trend;seas[si]=g*(y[t]/level)+(1-g)*seas[si];levels[t]=level;trends[t]=trend;seasonHistory[t]=seas[si]}return {fitted,level,trend,seas,levels,trends,seasonHistory,future:h=>d3.range(1,h+1).map(k=>(level+k*trend)*seas[(y.length+k-1)%s])}}
+function methodResult(method,y,h){const w=normalizeWeights(state.wmaWeights,state.wmaWindow);if(method==='naive')return {fitted:naiveFitted(y),future:naiveFuture(y,h)};if(method==='sma')return {fitted:smaFitted(y,state.maWindow),future:smaFuture(y,h,state.maWindow)};if(method==='wma')return {fitted:wmaFitted(y,w),future:wmaFuture(y,h,w),weights:w};if(method==='ses'){const r=sesFit(y,state.alpha);return {...r,future:r.future(h)}}if(method==='regression'){const fit=linearFit(y);return {fitted:y.map((v,i)=>fit.predict(i+1)),future:d3.range(1,h+1).map(k=>fit.predict(y.length+k)),fit}}if(method==='seasonal'){const r=seasonalDecomp(y,state.seasonLength);return {...r,future:r.future(h)}}if(method==='holt'){const r=holtFit(y,state.alpha,state.beta);return {...r,future:r.future(h)}}if(method==='hw'){const r=hwFit(y,state.seasonLength,state.alpha,state.beta,state.gamma);return {...r,future:r.future(h)}}}
+function metrics(actual,forecast){const pairs=actual.map((a,i)=>({a,f:forecast[i]})).filter(d=>Number.isFinite(d.a)&&Number.isFinite(d.f));const e=pairs.map(d=>d.a-d.f),abs=e.map(Math.abs),sq=e.map(v=>v*v);const near=pairs.filter(d=>Math.abs(d.a)<Math.max(1,.05*Math.abs(mean(actual)))).length;const validPct=pairs.filter(d=>Math.abs(d.a)>1e-9);return {n:pairs.length,mfe:mean(e),cfe:sum(e),mad:mean(abs),mse:mean(sq),rmse:Math.sqrt(mean(sq)),mape:validPct.length?mean(validPct.map(d=>Math.abs(d.a-d.f)/Math.abs(d.a))):NaN,tracking:mean(abs)?sum(e)/mean(abs):NaN,nearZero:near,errors:e,absErrors:abs}}
+function fixedHoldout(method){const train=values(state.trainLength),hold=values().slice(state.trainLength,state.trainLength+state.horizon);const r=methodResult(method,train,state.horizon);return {actual:hold,forecast:r.future,result:r,metrics:metrics(hold,r.future)}}
+function fittedForOrigin(method,origin){const y=values(origin+1);const r=methodResult(method,y,state.horizon);return {train:y,result:r}}
+function latexRender(el,latex,display=true){el.innerHTML='';if(window.katex){try{window.katex.render(latex,el,{throwOnError:false,displayMode:display})}catch(e){el.textContent=latex}}else{el.textContent=latex;el.classList.add('raw')}}
+function dims(svg,defaultH=330){const node=svg.node();const w=Math.max(320,node.parentElement?.clientWidth||700);return {w,h:defaultH}}
+function axes(svg,x,y,w,h,m){svg.append('g').attr('class','gridline').attr('transform',`translate(0,${h-m.bottom})`).call(d3.axisBottom(x).tickSize(-(h-m.top-m.bottom)).tickFormat(''));svg.append('g').attr('class','gridline').attr('transform',`translate(${m.left},0)`).call(d3.axisLeft(y).tickSize(-(w-m.left-m.right)).tickFormat(''));svg.append('g').attr('class','axis').attr('transform',`translate(0,${h-m.bottom})`).call(d3.axisBottom(x).ticks(Math.min(8,dates().length)).tickFormat(d3.timeFormat('%b %y')));svg.append('g').attr('class','axis').attr('transform',`translate(${m.left},0)`).call(d3.axisLeft(y).ticks(6))}
+function drawLineChart(selector,series,originIndex=null,title=''){const svg=d3.select(selector);svg.selectAll('*').remove();const {w,h}=dims(svg,360),m={top:20,right:24,bottom:46,left:58};svg.attr('viewBox',`0 0 ${w} ${h}`).attr('aria-label',title);const all=series.flatMap(s=>s.data).filter(d=>Number.isFinite(d.value));const x=d3.scaleTime().domain(d3.extent(all,d=>d.date)).range([m.left,w-m.right]);const extent=d3.extent(all,d=>d.value),pad=(extent[1]-extent[0]||10)*.12;const y=d3.scaleLinear().domain([extent[0]-pad,extent[1]+pad]).nice().range([h-m.bottom,m.top]);if(state.trainLength<dates().length){svg.append('rect').attr('x',x(dates()[state.trainLength])).attr('y',m.top).attr('width',w-m.right-x(dates()[state.trainLength])).attr('height',h-m.top-m.bottom).attr('fill',COLORS.holdout).attr('opacity',.62)}axes(svg,x,y,w,h,m);const line=d3.line().defined(d=>Number.isFinite(d.value)).x(d=>x(d.date)).y(d=>y(d.value));series.forEach(s=>{svg.append('path').datum(s.data).attr('fill','none').attr('stroke',s.color).attr('stroke-width',s.width||2.5).attr('stroke-dasharray',s.dash||null).attr('d',line)});if(originIndex!==null&&dates()[originIndex])svg.append('line').attr('class','origin-line').attr('x1',x(dates()[originIndex])).attr('x2',x(dates()[originIndex])).attr('y1',m.top).attr('y2',h-m.bottom);const overlay=svg.append('rect').attr('x',m.left).attr('y',m.top).attr('width',w-m.left-m.right).attr('height',h-m.top-m.bottom).attr('fill','transparent').style('cursor','crosshair');overlay.on('mousemove',event=>{const [mx]=d3.pointer(event);const dt=x.invert(mx);let nearest=all.reduce((a,b)=>Math.abs(b.date-dt)<Math.abs(a.date-dt)?b:a);showTip(event,`${monthFmt(nearest.date)} · ${fmt1(nearest.value)}`)}).on('mouseleave',hideTip)}
+function showTip(event,text){const t=$('#tooltip');t.textContent=text;t.style.opacity=1;t.style.left=(event.clientX+12)+'px';t.style.top=(event.clientY+12)+'px'}function hideTip(){$('#tooltip').style.opacity=0}
+function renderMini(){[['#miniLevel','level'],['#miniTrend','trend'],['#miniSeasonal','seasonality']].forEach(([sel,key])=>{const svg=d3.select(sel),data=datasets[key].slice(0,36);svg.selectAll('*').remove();const w=420,h=72,m={top:5,right:5,bottom:5,left:5};svg.attr('viewBox',`0 0 ${w} ${h}`);const x=d3.scaleTime().domain(d3.extent(data,d=>d.date)).range([m.left,w-m.right]);const y=d3.scaleLinear().domain(d3.extent(data,d=>d.value)).nice().range([h-m.bottom,m.top]);svg.append('path').datum(data).attr('fill','none').attr('stroke',key==='level'?COLORS.actual:key==='trend'?COLORS.forecast:COLORS.negative).attr('stroke-width',2).attr('d',d3.line().x(d=>x(d.date)).y(d=>y(d.value)))})}
+function renderStory(){const train=activeData().slice(0,state.trainLength),hold=activeData().slice(state.trainLength,state.trainLength+state.horizon),r=fixedHoldout(state.method);const forecastDates=hold.map(d=>d.date);drawLineChart('#storyChart',[{data:train,color:COLORS.actual},{data:hold,color:COLORS.actual,dash:'5 4'},{data:forecastDates.map((date,i)=>({date,value:r.forecast[i]})),color:COLORS.forecast}],state.trainLength-1,`${methodNames[state.method]} forecast for ${state.series}`);$('#storyChartTitle').textContent=`${state.series==='level'?'Stable level':state.series==='trend'?'Trend':'Seasonality'} · ${methodNames[state.method]}`;$('#storyChartSummary').textContent=`Holdout MAD ${fmt1(r.metrics.mad)}, MFE ${fmt1(r.metrics.mfe)}. The forecast uses only the first ${state.trainLength} observations.`}
+function renderDataTable(){const data=activeData();const html=['<table class="sheet-table"><thead><tr><th>#</th><th>Month</th><th>Demand</th><th>Partition</th></tr></thead><tbody>'];data.forEach((d,i)=>html.push(`<tr class="${i>=state.trainLength?'holdout':''}"><td class="row-index">${i+1}</td><td>${monthFmt(d.date)}</td><td><input aria-label="Demand for ${monthFmt(d.date)}" data-edit-index="${i}" type="number" step="0.1" value="${d.value}"></td><td>${i<state.trainLength?'Training':'Holdout'}</td></tr>`));html.push('</tbody></table>');$('#dataTableWrap').innerHTML=html.join('');$$('[data-edit-index]').forEach(inp=>inp.addEventListener('change',e=>{const i=+e.target.dataset.editIndex,v=+e.target.value;if(Number.isFinite(v)){datasets[state.series][i].value=v;renderAll(false)}}))}
+function parameterHtml(){if(state.method==='sma')return `<label class="control">Window n (2–5)<input id="maWindow" type="range" min="2" max="5" step="1" value="${state.maWindow}"><output>${state.maWindow}</output></label>`;if(state.method==='wma')return `<label class="control">Window n (2–5)<input id="wmaWindow" type="range" min="2" max="5" step="1" value="${state.wmaWindow}"><output>${state.wmaWindow}</output></label><label class="control">Weights, newest first<input id="wmaWeights" type="text" value="${state.wmaWeights.slice(0,state.wmaWindow).join(', ')}"></label><p class="chart-summary">Weights are normalized to sum to 1.</p>`;if(['ses','holt','hw'].includes(state.method))return `<label class="control">Alpha<input id="alpha" type="range" min="0.05" max="0.95" step="0.05" value="${state.alpha}"><output>${state.alpha.toFixed(2)}</output></label>${['holt','hw'].includes(state.method)?`<label class="control">Beta<input id="beta" type="range" min="0.05" max="0.95" step="0.05" value="${state.beta}"><output>${state.beta.toFixed(2)}</output></label>`:''}${state.method==='hw'?`<label class="control">Gamma<input id="gamma" type="range" min="0.05" max="0.95" step="0.05" value="${state.gamma}"><output>${state.gamma.toFixed(2)}</output></label><label class="control">Season length s<select id="seasonLength"><option value="4">4</option><option value="6">6</option><option value="12" ${state.seasonLength===12?'selected':''}>12</option></select></label>`:''}`;if(state.method==='seasonal')return `<label class="control">Season length s<select id="seasonLength"><option value="4">4</option><option value="6">6</option><option value="12" ${state.seasonLength===12?'selected':''}>12</option></select></label>`;return `<p class="chart-summary">This method has no smoothing parameter in the current teaching implementation.</p>`}
+function bindParams(){$('#parameterPanel').innerHTML=parameterHtml();['maWindow','wmaWindow','alpha','beta','gamma'].forEach(id=>{const el=$('#'+id);if(el)el.addEventListener('input',()=>{state[id]=+el.value;const out=el.parentElement.querySelector('output');if(out)out.value=['alpha','beta','gamma'].includes(id)?(+el.value).toFixed(2):el.value;renderAll(false)})});const wi=$('#wmaWeights');if(wi)wi.addEventListener('change',()=>{state.wmaWeights=wi.value.split(',').map(Number);renderAll(false)});const sl=$('#seasonLength');if(sl)sl.addEventListener('change',()=>{state.seasonLength=+sl.value;renderAll(false)})}
+const formulaMeta={
+ naive:{latex:'F_t=d_{t-1}',symbols:'F_t = forecast for period t; d_{t-1} = actual demand from the previous period.'},
+ sma:{latex:'F_t=\\frac{1}{n}\\sum_{i=1}^{n}d_{t-i}',symbols:'n = moving-average window; each of the n most recent actual observations receives equal weight.'},
+ wma:{latex:'F_t=\\sum_{i=1}^{n}w_i d_{t-i},\\quad \\sum_{i=1}^{n}w_i=1',symbols:'w₁ is the weight on the most recent demand, w₂ on the second most recent, and so on.'},
+ ses:{latex:'F_t=F_{t-1}+\\alpha(d_{t-1}-F_{t-1})',symbols:'α = smoothing constant between 0 and 1; the prior forecast is corrected by a fraction of the prior error.'},
+ regression:{latex:'\\hat d_t=a+bt',symbols:'a = estimated intercept or level; b = estimated slope or trend per period; t = time index.'},
+ seasonal:{latex:'S_m=\\operatorname{avg}\\left(\\frac{d_t}{\\hat L_t}\\right)_{t\\in m},\\quad F_{t+h}=\\hat L_{t+h}S_m',symbols:'Sₘ = normalized multiplicative seasonal index for season m; L̂ = fitted linear trend.'},
+ holt:{latex:'L_t=\\alpha d_t+(1-\\alpha)(L_{t-1}+T_{t-1}),\\quad T_t=\\beta(L_t-L_{t-1})+(1-\\beta)T_{t-1},\\quad F_{t+h}=L_t+hT_t',symbols:'L = level; T = trend; α smooths level; β smooths trend; h = forecast horizon.'},
+ hw:{latex:'L_t=\\alpha(d_t/S_{t-s})+(1-\\alpha)(L_{t-1}+T_{t-1}),\\quad T_t=\\beta(L_t-L_{t-1})+(1-\\beta)T_{t-1},\\quad S_t=\\gamma(d_t/L_t)+(1-\\gamma)S_{t-s}',symbols:'S = multiplicative seasonal factor; s = periods per season; γ smooths seasonality. Forecast: (L_t+hT_t)S_{t+h-s}.'}
+};
+function numericExample(){const y=values(state.origin+1),t=y.length-1,r=methodResult(state.method,y,state.horizon),f=r.fitted[t];if(state.method==='naive')return `Period ${t+1}: F = d<sub>${t}</sub> = ${fmt1(y[t-1])}.`;if(state.method==='sma'){const a=y.slice(-state.maWindow-1,-1);return `Period ${t+1}: F = (${a.map(fmt1).join(' + ')}) / ${state.maWindow} = ${fmt1(mean(a))}.`}if(state.method==='wma'){const w=normalizeWeights(state.wmaWeights,state.wmaWindow),a=y.slice(t-state.wmaWindow,t).reverse();return `Period ${t+1}: F = ${a.map((v,i)=>`${w[i].toFixed(2)}×${fmt1(v)}`).join(' + ')} = ${fmt1(f)}.`}if(state.method==='ses'&&t>0){const sr=sesFit(y,state.alpha),prev=t===1?y[0]:sr.fitted[t-1];return `Period ${t+1}: F = ${fmt1(prev)} + ${state.alpha.toFixed(2)}(${fmt1(y[t-1])} − ${fmt1(prev)}) = ${fmt1(sr.fitted[t])}.`}if(state.method==='regression'){return `Using periods 1–${y.length}: â = ${fmt2(r.fit.intercept)}, b̂ = ${fmt2(r.fit.slope)}. At t = ${t+1}, fitted demand = ${fmt2(r.fit.predict(t+1))}.`}if(state.method==='seasonal'){const m=t%state.seasonLength;return `Season ${m+1}: trend ${fmt1(r.fit.predict(t+1))} × seasonal index ${fmt2(r.indices[m])} = ${fmt1(f)}.`}if(state.method==='holt'&&t>0){const prev=holtFit(y.slice(0,-1),state.alpha,state.beta),base=prev.level+prev.trend,newL=state.alpha*y[t]+(1-state.alpha)*base,newT=state.beta*(newL-prev.level)+(1-state.beta)*prev.trend;return `Period ${t+1}: L = ${state.alpha.toFixed(2)}×${fmt1(y[t])} + ${(1-state.alpha).toFixed(2)}×(${fmt1(prev.level)} + ${fmt2(prev.trend)}) = ${fmt1(newL)}; T = ${state.beta.toFixed(2)}×(${fmt1(newL)} − ${fmt1(prev.level)}) + ${(1-state.beta).toFixed(2)}×${fmt2(prev.trend)} = ${fmt2(newT)}; next forecast = ${fmt1(newL+newT)}.`}if(state.method==='hw'&&t>=state.seasonLength){const prev=hwFit(y.slice(0,-1),state.seasonLength,state.alpha,state.beta,state.gamma),si=t%state.seasonLength,oldS=prev.seas[si],base=prev.level+prev.trend,newL=state.alpha*(y[t]/oldS)+(1-state.alpha)*base,newT=state.beta*(newL-prev.level)+(1-state.beta)*prev.trend,newS=state.gamma*(y[t]/newL)+(1-state.gamma)*oldS,nextS=r.seas[y.length%state.seasonLength];return `Period ${t+1}: previous seasonal factor = ${fmt2(oldS)}. Level = ${state.alpha.toFixed(2)}×(${fmt1(y[t])}/${fmt2(oldS)}) + ${(1-state.alpha).toFixed(2)}×(${fmt1(prev.level)} + ${fmt2(prev.trend)}) = ${fmt1(newL)}; trend = ${fmt2(newT)}; updated season = ${fmt2(newS)}; next forecast = (${fmt1(newL)} + ${fmt2(newT)})×${fmt2(nextS)} = ${fmt1((newL+newT)*nextS)}.`}return 'Advance the forecast origin to reveal a numerical substitution.'}
+function renderMethodFormula(){latexRender($('#methodFormula'),formulaMeta[state.method].latex,true);$('#symbolDefinitions').innerHTML=`<strong>Symbols.</strong> ${formulaMeta[state.method].symbols}`;$('#numericSubstitution').innerHTML=numericExample()}
+function renderStaticFormulas(){$$('.static-formula').forEach(el=>latexRender(el,el.dataset.latex,true))}
+function renderMainChart(){const data=activeData(),origin=Math.min(state.origin,state.trainLength-1),pre=data.slice(0,origin+1),futureDates=data.slice(origin+1,Math.min(data.length,origin+1+state.horizon)).map(d=>d.date),r=fittedForOrigin(state.method,origin),fc=futureDates.map((date,i)=>({date,value:r.result.future[i]}));drawLineChart('#mainChart',[{data:pre,color:COLORS.actual},{data:data.slice(origin+1),color:COLORS.actual,dash:'5 4'},{data:fc,color:COLORS.forecast}],origin,`${methodNames[state.method]} from moving origin`);$('#mainChartTitle').textContent=`${methodNames[state.method]} · forecast origin movement`;$('#mainChartSummary').textContent=`The model is refit using observations 1–${origin+1}. The forecast line begins after ${monthFmt(data[origin].date)}.`;$('#originLabel').textContent=monthFmt(data[origin].date);$('#stepLabel').textContent=`${state.step+1}`}
+function renderResidual(){const svg=d3.select('#residualChart');svg.selectAll('*').remove();const y=values(state.trainLength),r=methodResult(state.method,y,state.horizon),pts=y.map((a,i)=>({i,date:dates()[i],value:Number.isFinite(r.fitted[i])?a-r.fitted[i]:null})).filter(d=>Number.isFinite(d.value));const {w,h}=dims(svg,280),m={top:15,right:18,bottom:42,left:52};svg.attr('viewBox',`0 0 ${w} ${h}`);if(!pts.length)return;const x=d3.scaleTime().domain(d3.extent(pts,d=>d.date)).range([m.left,w-m.right]),max=d3.max(pts,d=>Math.abs(d.value))||1,yS=d3.scaleLinear().domain([-max*1.15,max*1.15]).nice().range([h-m.bottom,m.top]);axes(svg,x,yS,w,h,m);svg.append('line').attr('class','residual-zero').attr('x1',m.left).attr('x2',w-m.right).attr('y1',yS(0)).attr('y2',yS(0));svg.selectAll('circle.res').data(pts).join('circle').attr('cx',d=>x(d.date)).attr('cy',d=>yS(d.value)).attr('r',3).attr('fill',d=>d.value>=0?COLORS.positive:COLORS.negative).on('mousemove',(e,d)=>showTip(e,`${monthFmt(d.date)} · residual ${fmt1(d.value)}`)).on('mouseleave',hideTip)}
+function renderMetrics(){const r=fixedHoldout(state.method),m=r.metrics;const vals=[['MFE',m.mfe],['CFE',m.cfe],['MAD',m.mad],['MSE',m.mse],['RMSE',m.rmse],['MAPE',m.mape,'pct'],['Tracking signal',m.tracking]];$('#metricStrip').innerHTML=vals.map(([k,v,t])=>`<div class="metric"><span>${k}</span><strong>${Number.isFinite(v)?(t==='pct'?fmtPct(v):fmt1(v)):'N/A'}</strong></div>`).join('');const warn=$('#mapeWarning');if(m.nearZero){warn.style.display='block';warn.innerHTML=`<strong>MAPE warning:</strong> ${m.nearZero} holdout actual value(s) are zero or near zero relative to the series level. Percentage error can become undefined or disproportionately large. Review MAD and RMSE alongside MAPE.`}else warn.style.display='none'}
+function excelFormulaForRow(method,rowIndex){const row=rowIndex+2;const n=state.maWindow,w=normalizeWeights(state.wmaWeights,state.wmaWindow);if(method==='naive')return `=B${row-1}`;if(method==='sma')return `=AVERAGE(B${row-n}:B${row-1})`;if(method==='wma'){const start=row-state.wmaWindow,end=row-1;return `=SUMPRODUCT(B${start}:B${end},$J$${2}:$J$${1+state.wmaWindow})`; }if(method==='ses')return `=C${row-1}+$J$2*(B${row-1}-C${row-1})`;if(method==='regression')return `=FORECAST.LINEAR(A${row},$B$2:$B$${state.trainLength+1},$A$2:$A$${state.trainLength+1})`;if(method==='seasonal')return `=FORECAST.LINEAR(A${row},$B$2:$B$${state.trainLength+1},$A$2:$A$${state.trainLength+1})*INDEX($J$2:$J$${1+state.seasonLength},MOD(A${row}-1,$J$1)+1)`;if(method==='holt')return `=D${row-1}+E${row-1}`;if(method==='hw')return `=(D${row-1}+E${row-1})*INDEX($J$2:$J$${1+state.seasonLength},MOD(A${row}-1,$J$1)+1)`}
+function renderCalcGrid(){const y=values(state.trainLength),r=methodResult(state.method,y,state.horizon),valid=y.map((a,i)=>({i,a,f:r.fitted[i]})).filter(d=>Number.isFinite(d.f));const maxRows=18,rows=valid.slice(Math.max(0,valid.length-maxRows));let html='<table class="sheet-table"><thead><tr><th></th><th>A · Period</th><th>B · Actual</th><th>C · Forecast</th><th>D · Error</th><th>E · |Error|</th><th>F · Error²</th><th>G · APE</th><th>H · Excel formula</th></tr></thead><tbody>';rows.forEach((d,k)=>{const e=d.a-d.f,reveal=k<=state.step%rows.length,current=k===state.step%rows.length;html+=`<tr class="${current?'current':''}"><td class="row-index">${d.i+2}</td><td>${d.i+1}</td><td>${fmt1(d.a)}</td><td class="${reveal?'revealed':''}">${reveal?fmt1(d.f):'…'}</td><td>${reveal?fmt1(e):'…'}</td><td>${reveal?fmt1(Math.abs(e)):'…'}</td><td>${reveal?fmt1(e*e):'…'}</td><td>${reveal&&Math.abs(d.a)>1e-9?fmtPct(Math.abs(e)/Math.abs(d.a)):'…'}</td><td class="formula-cell">${reveal?excelFormulaForRow(state.method,d.i):'…'}</td></tr>`});html+='</tbody></table>';$('#calcGrid').innerHTML=html}
+function equivalence(){const y=values(state.origin+1),t=y.length-1,r=methodResult(state.method,y,state.horizon),value=r.future[0],w=normalizeWeights(state.wmaWeights,state.wmaWindow),currentRow=t+2,nextRow=t+3;const excel={naive:`=B${currentRow}`,sma:`=AVERAGE(B${currentRow-state.maWindow+1}:B${currentRow})`,wma:`=SUMPRODUCT(B${currentRow-state.wmaWindow+1}:B${currentRow},$J$2:$J$${state.wmaWindow+1})`,ses:`=C${currentRow}+$J$2*(B${currentRow}-C${currentRow})`,regression:`=FORECAST.LINEAR(A${nextRow},$B$2:$B$${currentRow},$A$2:$A$${currentRow})`,seasonal:`=FORECAST.LINEAR(A${nextRow},$B$2:$B$${currentRow},$A$2:$A$${currentRow})*INDEX($M$2:$M$${state.seasonLength+1},MOD(A${nextRow}-1,$M$1)+1)`,holt:`=D${currentRow}+E${currentRow}`,hw:`=FORECAST.ETS(A${nextRow},$B$2:$B$${currentRow},$A$2:$A$${currentRow},${state.seasonLength},1,1)`}[state.method];const sas={naive:'forecast = lag(demand);',sma:`forecast = mean(${Array.from({length:state.maWindow},(_,i)=>`lag${i+1}(demand)`).join(', ')});`,wma:`forecast = ${w.map((x,i)=>`${x.toFixed(3)}*lag${i+1}(demand)`).join(' + ')};`,ses:'proc esm; forecast demand / model=simple;',regression:'proc reg; model demand = t;',seasonal:'proc reg; model demand = t m2-m12;',holt:'proc esm; forecast demand / model=linear;',hw:'proc esm; forecast demand / model=winters;'}[state.method];return {excel,sas,value}}
+function renderEquiv(){const e=equivalence();const cells=[['Mathematical operation',formulaMeta[state.method].latex],['Excel implementation',e.excel],['SAS implementation',e.sas],['Next forecast value',fmt2(e.value)]];$('#equivalencePanel').innerHTML=cells.map((d,i)=>`<div class="head">${d[0]}</div>`).join('')+cells.map((d,i)=>`<div data-label="${d[0]}" class="${i? 'mono':''}" id="eq${i}">${i===0?'':d[1]}</div>`).join('');latexRender($('#eq0'),cells[0][1],false);$('#excelNotes').innerHTML=`<ul><li><strong>Direct reference:</strong> a naïve next-period forecast points to the current actual-demand cell.</li><li><strong>AVERAGE:</strong> a moving window uses relative references so copying down advances the window.</li><li><strong>SUMPRODUCT:</strong> keep weights in an absolute range such as <span class="mono">$J$2:$J$4</span>. Store the weights in the same oldest-to-newest row order as the demand range; reverse the interface’s newest-first list before entering it in the worksheet.</li><li><strong>FORECAST.LINEAR:</strong> predicts the next time index from the observations available at the current forecast origin.</li><li><strong>Explicit Holt columns:</strong> place updated level in column D and trend in column E; the next one-step forecast is <span class="mono">=D_t+E_t</span>.</li><li><strong>Forecast Sheet / FORECAST.ETS:</strong> Excel uses its software-specific AAA ETS algorithm. It is useful for automated forecasting, but it is not a cell-by-cell identity with the manually coded multiplicative Holt-Winters equations on this page. Preserve a holdout outside the fitting range and verify the season length.</li></ul>`}
+function sasDataCode(){const lines=activeData().map(d=>`${d3.timeFormat('%Y%m')(d.date)} ${d.value}`).join('\n');return `data work.demand;
+  format month yymmn6.;
+  input month :yymmn6. demand;
+  t + 1;
+datalines;
+${lines}
+;
+run;
+
+data work.train work.holdout;
+  set work.demand;
+  if t <= ${state.trainLength} then output work.train;
+  else if t <= ${state.trainLength+state.horizon} then output work.holdout;
+run;`}
+const sasCodes={
+ timeseries:`proc timeseries data=work.demand out=work.monthly;
+  id month interval=month;
+  var demand;
+run;`,
+ reg:`proc reg data=work.train outest=work.reg_est noprint;
+  model demand = t;
+  output out=work.reg_fit p=forecast r=residual;
+quit;
+
+data work.holdout_forecast;
+  if _n_=1 then set work.reg_est(keep=Intercept t rename=(t=Slope));
+  set work.holdout;
+  forecast = Intercept + Slope*t;
+  error = demand - forecast;
+run;`
+};
+function selectedSasCode(){const model=state.method==='ses'?'simple':state.method==='holt'?'linear':state.method==='hw'?'winters':null;if(model)return `proc esm data=work.demand outfor=work.esm_out back=${state.horizon} lead=${state.horizon}
+    plot=(modelforecasts forecastsonly)
+    print=(estimates forecasts statistics performance);
+  id month interval=month;
+  forecast demand / model=${model};
+run;`;if(state.method==='regression')return sasCodes.reg;if(state.method==='seasonal')return `data work.seasonal_train;
+  set work.train;
+  array m[11] m2-m12;
+  do i=1 to 11;
+    m[i] = (month(month)=i+1);
+  end;
+run;
+
+proc reg data=work.seasonal_train;
+  model demand = t m2-m12;
+  output out=work.seasonal_fit p=forecast r=residual;
+quit;`;if(state.method==='sma'){const lags=Array.from({length:state.maWindow},(_,i)=>`lag${i+1}(demand)`).join(', ');return `data work.ma_fit;
+  set work.train;
+  forecast = mean(${lags});
+  error = demand - forecast;
+run;
+
+/* For a fixed-origin multi-step holdout, freeze the last ${state.maWindow}-period average from work.train. */`; }if(state.method==='wma'){const w=normalizeWeights(state.wmaWeights,state.wmaWindow);return `data work.wma_fit;
+  set work.train;
+  forecast = ${w.map((x,i)=>`${x.toFixed(3)}*lag${i+1}(demand)`).join(' + ')};
+  error = demand - forecast;
+run;
+
+/* Weights above are newest first. Freeze the final training-state forecast before evaluating work.holdout. */`; }return `data work.naive;
+  set work.demand;
+  forecast = lag(demand);
+  error = demand - forecast;
+run;`}
+function renderSasCode(kind='method'){$$('#sasTabs button').forEach(b=>b.classList.toggle('active',b.dataset.code===kind));$('#sasCode').textContent=kind==='data'?sasDataCode():kind==='method'?selectedSasCode():sasCodes[kind]}
+function renderSasOutput(){const r=fixedHoldout(state.method),m=r.metrics;$('#sasOutput').innerHTML=`<table class="sheet-table"><thead><tr><th>Statistic</th><th>N</th><th>Value</th><th>Status</th></tr></thead><tbody><tr><td>Mean Error (MFE)</td><td>${m.n}</td><td>${fmt2(m.mfe)}</td><td>Browser-calculated</td></tr><tr><td>Mean Absolute Error (MAD)</td><td>${m.n}</td><td>${fmt2(m.mad)}</td><td>Browser-calculated</td></tr><tr><td>Mean Squared Error</td><td>${m.n}</td><td>${fmt2(m.mse)}</td><td>Browser-calculated</td></tr><tr><td>Root Mean Squared Error</td><td>${m.n}</td><td>${fmt2(m.rmse)}</td><td>Browser-calculated</td></tr><tr><td>Mean Absolute Percentage Error</td><td>${m.n}</td><td>${Number.isFinite(m.mape)?fmtPct(m.mape):'N/A'}</td><td>Browser-calculated</td></tr></tbody></table>`}
+function allComparison(){return Object.keys(methodNames).map(method=>{const r=fixedHoldout(method),changes=r.forecast.slice(1).map((v,i)=>v-r.forecast[i]),actualChanges=r.actual.slice(1).map((v,i)=>v-r.actual[i]);const response=mean(changes.map((v,i)=>Math.abs(v-actualChanges[i]))),stability=d3.deviation(changes)||0,interpret={naive:1,sma:2,wma:3,ses:3,regression:2,seasonal:4,holt:4,hw:5}[method];return {method,...r.metrics,response,stability,interpret}})}
+function ranks(arr,key,abs=false){const s=arr.slice().sort((a,b)=>(abs?Math.abs(a[key]):a[key])-(abs?Math.abs(b[key]):b[key]));const map={};s.forEach((d,i)=>map[d.method]=i+1);return map}
+function renderScore(){const a=allComparison(),rAcc=ranks(a,'rmse'),rBias=ranks(a,'mfe',true),rResp=ranks(a,'response'),rStab=ranks(a,'stability'),rInt=ranks(a,'interpret');let html='<thead><tr><th>Method</th><th>Accuracy rank<br><small>RMSE</small></th><th>Bias rank<br><small>|MFE|</small></th><th>Responsiveness rank</th><th>Stability rank</th><th>Interpretability rank</th></tr></thead><tbody>';a.forEach(d=>{const c=v=>v<=3?`rank-${v}`:'';html+=`<tr><td>${methodNames[d.method]}</td><td class="${c(rAcc[d.method])}">${rAcc[d.method]}<br><small>${fmt1(d.rmse)}</small></td><td class="${c(rBias[d.method])}">${rBias[d.method]}<br><small>${fmt1(Math.abs(d.mfe))}</small></td><td class="${c(rResp[d.method])}">${rResp[d.method]}</td><td class="${c(rStab[d.method])}">${rStab[d.method]}</td><td class="${c(rInt[d.method])}">${rInt[d.method]}</td></tr>`});$('#scoreTable').innerHTML=html+'</tbody>'}
+function renderHeatmap(){const svg=d3.select('#errorHeatmap');svg.selectAll('*').remove();const methods=Object.keys(methodNames),months=activeData().slice(state.trainLength,state.trainLength+state.horizon).map(d=>d.date),cells=[];methods.forEach(method=>{const r=fixedHoldout(method);r.metrics.absErrors.forEach((v,i)=>cells.push({method,i,v}))});const {w,h}=dims(svg,380),m={top:35,right:20,bottom:72,left:155};svg.attr('viewBox',`0 0 ${w} ${h}`);const x=d3.scaleBand().domain(d3.range(months.length)).range([m.left,w-m.right]).padding(.03),y=d3.scaleBand().domain(methods).range([m.top,h-m.bottom]).padding(.04),max=d3.max(cells,d=>d.v)||1,color=d3.scaleSequential(d3.interpolateYlOrRd).domain([0,max]);svg.selectAll('rect.cell').data(cells).join('rect').attr('x',d=>x(d.i)).attr('y',d=>y(d.method)).attr('width',x.bandwidth()).attr('height',y.bandwidth()).attr('fill',d=>color(d.v)).on('mousemove',(e,d)=>showTip(e,`${methodNames[d.method]} · ${monthFmt(months[d.i])} · |error| ${fmt1(d.v)}`)).on('mouseleave',hideTip);svg.append('g').attr('class','axis').attr('transform',`translate(0,${h-m.bottom})`).call(d3.axisBottom(x).tickValues(d3.range(months.length)).tickFormat(i=>d3.timeFormat('%b')(months[i]))).selectAll('text').attr('transform','rotate(-45)').style('text-anchor','end');svg.append('g').attr('class','axis').attr('transform',`translate(${m.left},0)`).call(d3.axisLeft(y).tickFormat(d=>methodNames[d]))}
+function multiLineSimple(selector,series,height=280){const svg=d3.select(selector);svg.selectAll('*').remove();const {w,h}=dims(svg,height),m={top:18,right:20,bottom:42,left:54},all=series.flatMap(s=>s.data).filter(d=>Number.isFinite(d.value));svg.attr('viewBox',`0 0 ${w} ${h}`);const x=d3.scaleTime().domain(d3.extent(all,d=>d.date)).range([m.left,w-m.right]),ex=d3.extent(all,d=>d.value),pad=(ex[1]-ex[0]||5)*.1,y=d3.scaleLinear().domain([ex[0]-pad,ex[1]+pad]).nice().range([h-m.bottom,m.top]);axes(svg,x,y,w,h,m);const line=d3.line().defined(d=>Number.isFinite(d.value)).x(d=>x(d.date)).y(d=>y(d.value));series.forEach(s=>svg.append('path').datum(s.data).attr('fill','none').attr('stroke',s.color).attr('stroke-width',s.width||2.2).attr('stroke-dasharray',s.dash||null).attr('d',line))}
+function renderSensitivity(){const data=activeData().slice(0,state.trainLength),y=data.map(d=>d.value),low=sesFit(y,.15).fitted,high=sesFit(y,+$('#alphaCompare').value).fitted;multiLineSimple('#alphaChart',[{data,color:COLORS.actual},{data:data.map((d,i)=>({date:d.date,value:low[i]})),color:'#7b8791'},{data:data.map((d,i)=>({date:d.date,value:high[i]})),color:COLORS.forecast}],260);const lowChange=d3.deviation(low.filter(Number.isFinite).slice(1).map((v,i)=>v-low.filter(Number.isFinite)[i]))||0,highVals=high.filter(Number.isFinite),highChange=d3.deviation(highVals.slice(1).map((v,i)=>v-highVals[i]))||0;$('#alphaExplain').textContent=`Alpha 0.15 forecast-change variability: ${fmt2(lowChange)}. Alpha ${(+$('#alphaCompare').value).toFixed(2)} variability: ${fmt2(highChange)}. Higher alpha generally reacts faster and transmits more short-term variation.`;const n=+$('#windowCompare').value,ma2=smaFitted(y,2),maN=smaFitted(y,n);multiLineSimple('#windowChart',[{data,color:COLORS.actual},{data:data.map((d,i)=>({date:d.date,value:ma2[i]})),color:COLORS.forecast},{data:data.map((d,i)=>({date:d.date,value:maN[i]})),color:'#a6463a'}],260);$('#windowExplain').textContent=`The 2-period average uses only the newest two observations. The ${n}-period average is smoother, but a sustained change takes longer to move through the full window.`}
+function renderFva(){const naive=fixedHoldout('naive'),stat=fixedHoldout(state.method),adjForecast=stat.forecast.map(v=>v*(1+state.judgment)),adj=metrics(stat.actual,adjForecast);const items=[{name:'Naïve baseline',mad:naive.metrics.mad},{name:methodNames[state.method],mad:stat.metrics.mad},{name:'Judgmentally adjusted',mad:adj.mad}],svg=d3.select('#fvaChart');svg.selectAll('*').remove();const {w,h}=dims(svg,290),m={top:20,right:25,bottom:58,left:65};svg.attr('viewBox',`0 0 ${w} ${h}`);const x=d3.scaleBand().domain(items.map(d=>d.name)).range([m.left,w-m.right]).padding(.28),y=d3.scaleLinear().domain([0,d3.max(items,d=>d.mad)*1.2]).nice().range([h-m.bottom,m.top]);svg.append('g').attr('class','axis').attr('transform',`translate(0,${h-m.bottom})`).call(d3.axisBottom(x)).selectAll('text').attr('transform','rotate(-18)').style('text-anchor','end');svg.append('g').attr('class','axis').attr('transform',`translate(${m.left},0)`).call(d3.axisLeft(y));svg.selectAll('rect.bar').data(items).join('rect').attr('x',d=>x(d.name)).attr('y',d=>y(d.mad)).attr('width',x.bandwidth()).attr('height',d=>h-m.bottom-y(d.mad)).attr('fill',(d,i)=>i===0?'#7b8791':i===1?COLORS.forecast:COLORS.negative);svg.selectAll('text.val').data(items).join('text').attr('x',d=>x(d.name)+x.bandwidth()/2).attr('y',d=>y(d.mad)-5).attr('text-anchor','middle').attr('font-size',11).text(d=>fmt1(d.mad));const fva1=naive.metrics.mad-stat.metrics.mad,fva2=stat.metrics.mad-adj.mad;$('#fvaText').innerHTML=`Statistical FVA versus naïve = <strong>${fmt1(fva1)}</strong> MAD points. Judgmental FVA versus the statistical forecast = <strong>${fmt1(fva2)}</strong>. Positive values reduce error; negative values destroy value.`}
+function updateDecision(){const p=$('#treePattern').value,l=$('#treeLength').value,h=$('#treeHorizon').value,pr=$('#treePriority').value;let method,why;if(p==='level'){method=pr==='simple'?'Naïve or simple moving average':'Simple exponential smoothing';why='The series is described as level-only, so a method that updates a level without forcing trend or seasonality is the starting candidate.'}else if(p==='trend'){method=h==='long'?'Linear-trend regression':'Holt’s linear smoothing or linear-trend regression';why='The trend must be represented explicitly. Compare holdout performance and the need for a stable long-horizon slope.'}else if(p==='seasonal'){method=l==='short'?'Collect more seasons; use a cautious seasonal naïve baseline':'Seasonal indices or a level-plus-seasonal exponential-smoothing model';why='Seasonality needs repeated cycles. Fewer than two seasons is weak evidence for stable indices.'}else if(p==='trendseasonal'){method=l==='short'?'Do not rely on a full Holt-Winters fit yet':'Holt-Winters or trend plus seasonal decomposition';why='Both trend and seasonality must be modeled; use holdout testing to compare adaptive smoothing with a decomposed structure.'}else{method='Begin with naïve baselines, plots, data cleaning, and scenario judgment';why='An unstable or unclear pattern should not be hidden inside a more complex method.'}$('#decisionOutput').innerHTML=`<span class="badge schematic">Teaching recommendation</span><p><strong>${method}</strong></p><p>${why}</p><p>Priority selected: ${pr}. Horizon: ${h}. Data length: ${l}.</p>`}
+const exercises=[
+ {q:'A monthly series is approximately constant with random variation. Which method is the strongest first baseline?',choices:['Holt-Winters','Naïve','Regression with 11 seasonal dummies'],answer:1,hint:'Begin with the simplest forecast that uses information available at the origin.',solution:'Naïve. It is a minimum benchmark and a reference for Forecast Value Added.'},
+ {q:'Using the convention error = actual − forecast, an MFE of +8 indicates:',choices:['Systematic underforecasting','Systematic overforecasting','No bias'],answer:0,hint:'A positive error means actual demand exceeded the forecast.',solution:'Systematic underforecasting. Actual values tend to be above forecasts.'},
+ {q:'What is the main effect of increasing a moving-average window from 2 to 8 periods?',choices:['Faster response and more noise','More smoothing and more lag','Automatic trend extrapolation'],answer:1,hint:'Each observation remains in the average longer.',solution:'More smoothing and more lag. A longer window reduces short-run variability but reacts more slowly.'},
+ {q:'Which evaluation design avoids using future information?',choices:['Choose alpha on all 60 observations and report the same fit','Fit on 48 observations, forecast 12 holdout observations, then compare','Compute seasonal indices using the holdout and training data together'],answer:1,hint:'The model must be frozen before it sees the test outcomes.',solution:'Fit on training data, forecast the holdout, then compare.'},
+ {q:'Why can MAPE become misleading?',choices:['It squares errors','It divides by actual demand, so zero or near-zero actuals create instability','It always favors high forecasts'],answer:1,hint:'Inspect the denominator.',solution:'MAPE divides by actual demand. Zero makes the percentage undefined; near-zero actuals can dominate the average.'}
+];
+function renderExercises(){const wrap=$('#exerciseList');wrap.innerHTML=exercises.map((ex,i)=>`<article class="exercise" data-ex="${i}"><fieldset><legend>${i+1}. ${ex.q}</legend>${ex.choices.map((c,j)=>`<label class="choice"><input type="radio" name="ex${i}" value="${j}"><span>${c}</span></label>`).join('')}</fieldset><div class="controls"><button data-check="${i}">Check answer</button><button data-hint="${i}">Hint</button><button data-solution="${i}">Worked solution</button></div><div class="feedback" id="fb${i}" aria-live="polite"></div><div class="hint" id="hint${i}">${ex.hint}</div><div class="solution" id="sol${i}">${ex.solution}</div></article>`).join('');$$('[data-check]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.check,sel=$(`input[name="ex${i}"]:checked`),fb=$('#fb'+i);if(!sel){fb.className='feedback bad';fb.textContent='Select an answer first.';return}const good=+sel.value===exercises[i].answer;fb.className=`feedback ${good?'good':'bad'}`;fb.textContent=good?'Correct.':'Not yet. Review the hint or worked solution.'}));$$('[data-hint]').forEach(b=>b.addEventListener('click',()=>$('#hint'+b.dataset.hint).classList.toggle('open')));$$('[data-solution]').forEach(b=>b.addEventListener('click',()=>$('#sol'+b.dataset.solution).classList.toggle('open')))}
+function updateFraming(){const text=`Forecast ${$('#objectInput').value.toLowerCase()} for the next ${$('#horizonInput').value} months using ${$('#infoInput').value.toLowerCase()}, to support ${$('#decisionInput').value.toLowerCase()}. The evaluation must reflect the cost of overforecasting and underforecasting for that decision.`;$('#framingStatement').textContent=text;state.horizon=+$('#horizonInput').value;renderAll(false)}
+function downloadCsv(){const rows=activeData().map((d,i)=>({date:d3.timeFormat('%Y-%m-%d')(d.date),demand:d.value,partition:i<state.trainLength?'train':'holdout'}));const blob=new Blob([d3.csvFormat(rows)],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`${state.series}_monthly_demand.csv`;a.click();URL.revokeObjectURL(url)}
+function uploadCsv(file){const reader=new FileReader();reader.onload=()=>{try{const rows=d3.csvParse(reader.result);if(rows.length<24)throw new Error('CSV must contain at least 24 observations.');const parsed=rows.map((r,i)=>{const dateVal=r.date||r.month||r.period;const date=dateVal?new Date(dateVal):d3.timeMonth.offset(new Date(2021,0,1),i);const val=+(r.demand??r[state.series]??r.value);if(!Number.isFinite(val)||Number.isNaN(date.getTime()))throw new Error(`Invalid row ${i+2}.`);return {date,value:val}});datasets[state.series]=parsed;state.trainLength=Math.max(12,Math.floor(parsed.length*.8));state.horizon=parsed.length-state.trainLength;state.origin=Math.min(state.origin,state.trainLength-1);renderAll(true)}catch(e){alert(e.message)}};reader.readAsText(file)}
+function setMethod(method){state.method=method;$$('#methodButtons button').forEach(b=>b.classList.toggle('active',b.dataset.method===method));bindParams();renderAll(false)}
+function setSeries(series){state.series=series;$('#seriesSelect').value=series;state.trainLength=Math.max(12,Math.floor(activeData().length*.8));state.horizon=activeData().length-state.trainLength;state.origin=Math.min(state.origin,state.trainLength-1);renderAll(true)}
+function step(){const minOrigin=Math.min(state.trainLength-1,Math.max(3,state.method==='hw'||state.method==='seasonal'?state.seasonLength*2:3));if(state.origin>=state.trainLength-1){state.origin=minOrigin;state.step=0}else{state.origin++;state.step++}renderAll(false)}
+function play(){state.playing=!state.playing;$('#playBtn').textContent=state.playing?'Pause':'Play';$('#playBtn').setAttribute('aria-pressed',String(state.playing));if(state.playing){state.timer=setInterval(step,700)}else clearInterval(state.timer)}
+function reset(){clearInterval(state.timer);state.playing=false;$('#playBtn').textContent='Play';$('#playBtn').setAttribute('aria-pressed','false');state.origin=Math.min(state.trainLength-1,Math.max(3,state.method==='hw'||state.method==='seasonal'?state.seasonLength*2:3));state.step=0;renderAll(false)}
+function renderAll(dataTable=true){state.trainLength=Math.min(state.trainLength,Math.max(12,activeData().length-1));state.horizon=Math.min(state.horizon,activeData().length-state.trainLength);renderStory();renderMainChart();renderMethodFormula();renderResidual();renderMetrics();renderCalcGrid();renderEquiv();renderSasOutput();renderScore();renderHeatmap();renderSensitivity();renderFva();if(dataTable)renderDataTable()}
+function initNav(){const sections=$$('[data-title]');const nav=$('#sectionNav');sections.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.dataset.title;nav.appendChild(o)});nav.addEventListener('change',()=>document.getElementById(nav.value).scrollIntoView());const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){nav.value=e.target.id}})},{rootMargin:'-30% 0px -60% 0px'});sections.forEach(s=>io.observe(s));window.addEventListener('scroll',()=>{const d=document.documentElement,p=(d.scrollTop)/(d.scrollHeight-d.clientHeight);$('#progressBar').style.width=`${Math.max(0,Math.min(100,p*100))}%`},{passive:true})}
+function initStoryObserver(){const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){$$('.story-step').forEach(s=>s.classList.remove('active'));e.target.classList.add('active');state.series=e.target.dataset.series;state.method=e.target.dataset.method;$('#seriesSelect').value=state.series;$$('#methodButtons button').forEach(b=>b.classList.toggle('active',b.dataset.method===state.method));bindParams();renderAll(true)}}),{rootMargin:'-38% 0px -48% 0px',threshold:.1});$$('.story-step').forEach(s=>obs.observe(s))}
+function bind(){
+ $('#seriesSelect').addEventListener('change',e=>setSeries(e.target.value));$('#csvUpload').addEventListener('change',e=>e.target.files[0]&&uploadCsv(e.target.files[0]));$('#downloadCsv').addEventListener('click',downloadCsv);$('#restoreData').addEventListener('click',()=>{datasets=makeIncluded();state.trainLength=48;state.horizon=12;renderAll(true)});$$('#methodButtons button').forEach(b=>b.addEventListener('click',()=>setMethod(b.dataset.method)));$('#playBtn').addEventListener('click',play);$('#stepBtn').addEventListener('click',step);$('#resetBtn').addEventListener('click',reset);$$('#sasTabs button').forEach(b=>b.addEventListener('click',()=>renderSasCode(b.dataset.code)));['objectInput','infoInput','horizonInput','decisionInput'].forEach(id=>$('#'+id).addEventListener('change',updateFraming));$('#alphaCompare').addEventListener('input',e=>{$('#alphaCompareOut').value=(+e.target.value).toFixed(2);renderSensitivity()});$('#windowCompare').addEventListener('input',e=>{$('#windowCompareOut').value=e.target.value;renderSensitivity()});$('#judgmentSlider').addEventListener('input',e=>{state.judgment=+e.target.value/100;$('#judgmentOut').value=`${+e.target.value>=0?'+':''}${e.target.value}%`;renderFva()});['treePattern','treeLength','treeHorizon','treePriority'].forEach(id=>$('#'+id).addEventListener('change',updateDecision));window.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(e.code==='Space'){e.preventDefault();play()}else if(e.key==='ArrowRight'){e.preventDefault();step()}else if(e.key.toLowerCase()==='r'){reset()}});window.addEventListener('resize',()=>renderAll(false))}
+initNav();bind();renderMini();renderStaticFormulas();bindParams();renderExercises();renderSasCode('method');updateDecision();updateFraming();initStoryObserver();renderAll(true);
+});
+</script>
+</body>
 </html>
